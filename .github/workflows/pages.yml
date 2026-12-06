@@ -1,0 +1,60 @@
+# Tests Control Tower, then assembles the site (https://ingmmo.com/control-tower/) and deploys it to
+# GitHub Pages, stamping sw.js with the commit so that a deploy replaces the offline copy.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The game on the OpenTower engine: the airports, the movement model, the career's days played
+      # by the bot, replays, the announcer, the builds' files.
+      - run: npm test
+
+  # Built and deployed in two jobs, so the deploy always finds the uploaded site.
+  build:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The same files as Wavedash and itch.io (tools/assemble.sh), plus the service worker.
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          sh tools/assemble.sh _site
+          cp sw.js _site/
+          sed -i "s/__BUILD__/${GITHUB_SHA::12}/" _site/sw.js
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

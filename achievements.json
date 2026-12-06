@@ -1,0 +1,106 @@
+{
+ "game": "control-tower",
+ "stats": [
+  {
+   "id": "shifts",
+   "name": "Shifts worked"
+  },
+  {
+   "id": "movements",
+   "name": "Movements handled"
+  },
+  {
+   "id": "best_score",
+   "name": "Best shift score",
+   "kind": "best"
+  }
+ ],
+ "achievements": [
+  {
+   "id": "PRIMO_TURNO",
+   "title": "First shift",
+   "description": "Finish a shift with no serious loss of separation.",
+   "icon": "icons/achievements/primo-turno.png",
+   "stat": "shifts",
+   "threshold": 1
+  },
+  {
+   "id": "TRE_STELLE",
+   "title": "Three stars",
+   "description": "Three stars in a shift.",
+   "icon": "icons/achievements/tre-stelle.png"
+  },
+  {
+   "id": "PROMOSSO",
+   "title": "Promoted",
+   "description": "Earn the transfer to the second airport.",
+   "icon": "icons/achievements/promosso.png"
+  },
+  {
+   "id": "NEBBIA",
+   "title": "In the fog",
+   "description": "Two stars on a foggy day.",
+   "icon": "icons/achievements/nebbia.png"
+  },
+  {
+   "id": "VENTO",
+   "title": "Runway change",
+   "description": "Two stars on a day the wind turns.",
+   "icon": "icons/achievements/vento.png"
+  },
+  {
+   "id": "NEVE",
+   "title": "In the snow",
+   "description": "One star on a snowy day.",
+   "icon": "icons/achievements/neve.png"
+  },
+  {
+   "id": "EMERGENZA",
+   "title": "Priority",
+   "description": "Land an emergency within twenty minutes.",
+   "icon": "icons/achievements/emergenza.png"
+  },
+  {
+   "id": "NESSUNA_RIATTACCATA",
+   "title": "No go-arounds",
+   "description": "At least twelve arrivals and no go-around of your making.",
+   "icon": "icons/achievements/nessuna-riattaccata.png"
+  },
+  {
+   "id": "SEPARAZIONI",
+   "title": "Separation",
+   "description": "At least thirty movements without losing separation.",
+   "icon": "icons/achievements/separazioni.png"
+  },
+  {
+   "id": "TUTTO_A_MANO",
+   "title": "All by hand",
+   "description": "A shift of at least fifteen flights with all positions, no autopilot.",
+   "icon": "icons/achievements/tutto-a-mano.png"
+  },
+  {
+   "id": "SLOT",
+   "title": "On the slot",
+   "description": "A slot day without missing one.",
+   "icon": "icons/achievements/slot.png"
+  },
+  {
+   "id": "HUB",
+   "title": "Great hub",
+   "description": "One star at Frankfurt or Paris.",
+   "icon": "icons/achievements/hub.png"
+  },
+  {
+   "id": "CAPO_SALA",
+   "title": "Watch supervisor",
+   "description": "One star at Fiumicino.",
+   "icon": "icons/achievements/capo-sala.png"
+  },
+  {
+   "id": "SANDBOX",
+   "title": "Cartographer",
+   "description": "Import an airport from OpenStreetMap.",
+   "icon": "icons/achievements/sandbox.png"
+  }
+ ]
+}
