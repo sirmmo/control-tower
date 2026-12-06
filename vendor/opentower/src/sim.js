@@ -734,8 +734,9 @@ export function log(st, k, a = {}) {
 export function command(G, net, st, cmd) {
   if (st.end) return { ok: false, why: 'ended' };
   const r = applyCommand(G, net, st, cmd, false);
-  if (r.ok) st.cmds.push({ t: st.t, c: cmd });
-  else { st.stats.refused++; log(st, 'refused', { cmd: cmd.t, cs: acOf(st, cmd.id)?.cs || '', why: r.why }); }
+  // Every command is kept, refused or not (a refusal is in the log and the stats too).
+  st.cmds.push({ t: st.t, c: cmd });
+  if (!r.ok) { st.stats.refused++; log(st, 'refused', { cmd: cmd.t, cs: acOf(st, cmd.id)?.cs || '', why: r.why }); }
   return r;
 }
 

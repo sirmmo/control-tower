@@ -291,5 +291,46 @@
    "grade": "B"
   },
   "timestamp": "2026-12-06T12:22:35Z"
+ },
+ {
+  "id": "paris-cdg",
+  "icao": "LFPG",
+  "iata": "CDG",
+  "name": "Paris Charles de Gaulle",
+  "city": "Paris",
+  "country": "FR",
+  "lat": 49.0097,
+  "lon": 2.5479,
+  "runways": [
+   "09R/27L",
+   "08L/26R",
+   "09L/27R",
+   "08R/26L"
+  ],
+  "stands": 496,
+  "quality": {
+   "runways": 4,
+   "stands": 496,
+   "contact": 193,
+   "gates": 299,
+   "holds": 62,
+   "holdsOsm": 41,
+   "taxiKm": 192.9,
+   "snapped": 16,
+   "crossings": 74,
+   "connected": 99.9,
+   "standsRef": 447,
+   "notes": [
+    "stand M15: its lead-in does not reach a taxilane, left out",
+    "stand F96: its lead-in does not reach a taxilane, left out",
+    "stand R9: its lead-in does not reach a taxilane, left out",
+    "stand Z02: its lead-in does not reach a taxilane, left out",
+    "stand PBM: its lead-in does not reach a taxilane, left out",
+    "stand R8: its lead-in is not a dead end, left out",
+    "stand Y01: its lead-in does not reach a taxilane, left out"
+   ],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T13:29:38Z"
  }
 ]

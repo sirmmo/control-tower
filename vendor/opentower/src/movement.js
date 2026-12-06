@@ -61,7 +61,24 @@ export function claimable(net, st, a, i) {
   if (e.kind === 'rwy' && e.rwy && !a.clr?.[e.rwy]) return `zone:${e.rwy}`;
   const v0 = stepStart(net, step);
   if (net.V.get(v0).junction) { const hv = holderV(st, v0); if (hv !== null && hv !== a.id) return 'held'; }
-  for (const c of e.conflicts) { const hc = holderE(st, c); if (hc !== null && hc !== a.id) return 'conflict'; }
+  // A block in conflict with one another holds: unless that one is itself waiting for this
+  // aircraft (each would wait for ever; one passes the other, slowly, wingtips watched).
+  for (const c of e.conflicts) { const hc = holderE(st, c); if (hc !== null && hc !== a.id && waitingOn(net, st, hc) !== a.id) return 'conflict'; }
+  return null;
+}
+
+/** Whom an aircraft (by id) is waiting for: the holder of the block it could not reserve. */
+function waitingOn(net, st, id) {
+  const b = st.ac.find((x) => x.id === id);
+  if (!b || !b.blocked || b.blocked.startsWith('zone:') || !b.path?.length || b.v > 0.3) return null;
+  const i = stepAt(b, Math.min(b.pathLen - 0.01, b.claimS + 0.01));
+  const step = b.path[i];
+  if (!step) return null;
+  const h = st.claims.e[step.e];
+  if (h !== undefined && h !== b.id) return h;
+  const v0 = stepStart(net, step);
+  if (st.claims.v[v0] !== undefined && st.claims.v[v0] !== b.id) return st.claims.v[v0];
+  for (const c of net.E.get(step.e).conflicts) { const hc = st.claims.e[c]; if (hc !== undefined && hc !== b.id) return hc; }
   return null;
 }
 

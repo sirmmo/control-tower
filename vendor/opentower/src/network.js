@@ -150,7 +150,7 @@ export function makeNetwork(bundle, opts = {}) {
   net.standByRef = new Map(net.stands.map((s) => [s.ref, s]));
   for (const s of net.stands) {
     V.get(s.v).stand = s.ref;
-    s.entry = (() => { const e = E.get(s.lead[0]); const end = E.get(s.lead[s.lead.length - 1]); void end; return [e.a, e.b].find((v) => !s.lead.slice(1).some((id) => [E.get(id).a, E.get(id).b].includes(v)) && v !== s.v) ?? e.a; })();
+    s.entry = (() => { const e = E.get(s.lead[0]); return [e.a, e.b].find((v) => !s.lead.slice(1).some((id) => [E.get(id).a, E.get(id).b].includes(v)) && v !== s.v) ?? e.a; })();
     s.leadSteps = []; let at = s.entry;
     for (const id of s.lead) { const e = E.get(id); const d = e.a === at ? 1 : -1; s.leadSteps.push({ e: id, d }); at = d === 1 ? e.b : e.a; }
     s.leadLen = s.lead.reduce((a, id) => a + E.get(id).len, 0);
@@ -278,7 +278,8 @@ function dijkstra(net, from, goals, opts) {
       if (e.kind === 'lead' && !(opts.allowLead?.has(nid))) continue;
       if (e.kind === 'rwy' && opts.allowRwy === false) continue;
       if (opts.forbid?.(e, nd)) continue;
-      if (turnAt(net, sIn, { e: nid, d: nd }) > o.turnMax) continue;
+      // Into a stand's lead-in an aircraft may turn more sharply (slowly, at the end of its taxi).
+      if (turnAt(net, sIn, { e: nid, d: nd }) > (e.kind === 'lead' ? (ed.kind === 'lead' ? 178 : 160) : o.turnMax)) continue;
       let c = e.len / Math.max(1, e.vmax);
       if (e.kind === 'rwy') c *= o.rwyPenalty;
       if (opts.avoid?.has(nid)) c += 600;

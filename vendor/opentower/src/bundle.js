@@ -459,6 +459,34 @@ export function buildAirport(json, spec = {}) {
       stands.push({ ref: x.ref, v: x.s, lead: [id], osm: x.osm, made: true });
     }
   }
+  // A lead-in that branches off another stand's lead-in (alternative stop points on one line):
+  // extended back along the other to the taxilane.
+  {
+    const adjL = adjacency(G);
+    const taxiAt = (v) => (adjL.get(v) || []).some((id) => G.E.get(id)?.kind !== 'lead');
+    for (const st0 of stands) {
+      const first = G.E.get(st0.lead[0]); if (!first) continue;
+      const entry = [first.a, first.b].find((v) => v !== st0.v && !st0.lead.slice(1).some((id) => { const e = G.E.get(id); return e.a === v || e.b === v; })) ?? first.a;
+      if (taxiAt(entry)) continue;
+      const prev = new Map([[entry, null]]); const q = [entry]; let found = null;
+      while (q.length && found === null) {
+        const v = q.shift();
+        for (const id of adjL.get(v) || []) {
+          const e = G.E.get(id);
+          if (!e || e.kind !== 'lead' || st0.lead.includes(id)) continue;
+          const u = e.a === v ? e.b : e.a;
+          if (prev.has(u)) continue;
+          prev.set(u, { from: v, e: id });
+          if (taxiAt(u)) { found = u; break; }
+          q.push(u);
+        }
+      }
+      if (found === null) continue;
+      const back = []; let x = found;
+      while (prev.get(x)) { const { from, e } = prev.get(x); back.push(e); x = from; }
+      st0.lead = [...back, ...st0.lead];
+    }
+  }
   // Contact stands OSM lacks: a gate with no stand in front of it gets one, nose to the gate, its
   // lead-in straight from the nearest taxilane (some airports map their gates and not their stands).
   {
@@ -650,7 +678,7 @@ function osmTagOfWay(osm, id, k) { return osm.ways.get(id)?.tags[k]; }
 /** "RWY 12/30" -> "12/30"; "07L / 25R" -> "07L/25R". */
 export function normRef(ref) {
   if (!ref) return '';
-  return String(ref).toUpperCase().replace(/^RWY\s*/, '').replace(/\s+/g, '').split(';')[0];
+  return String(ref).trim().toUpperCase().replace(/^RWY\s*/, '').replace(/\s+/g, '').split(';')[0];
 }
 /** The two designators of a runway ref, or null. */
 export function parseDesignators(ref) {
