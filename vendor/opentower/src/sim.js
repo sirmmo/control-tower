@@ -215,7 +215,15 @@ export function step(G, net, st) {
   }
   // The autopilot, for the positions it holds.
   if ((st.auto.ground || st.auto.tower || st.auto.approach) && t % (G.botEvery || 4) === 0) {
-    for (const c of decide(G, net, st, st.auto)) { const r = applyCommand(G, net, st, c, true); if (!r.ok && globalThis.OT_DEBUG) globalThis.OT_DEBUG(st, c, r); }
+    for (const c of decide(G, net, st, st.auto)) {
+      const r = applyCommand(G, net, st, c, true);
+      if (!r.ok) {
+        // The bot leaves an aircraft alone a little after a clearance it was refused.
+        const x = c.id ? acOf(st, c.id) : null;
+        if (x && c.t !== 'release' && c.t !== 'land') x.botNext = t + (c.t === 'takeoff' || c.t === 'cross' || c.t === 'lineup' ? 8 : 24);
+        if (globalThis.OT_DEBUG) globalThis.OT_DEBUG(st, c, r);
+      }
+    }
   }
   // Aircraft.
   for (const a of [...st.ac]) tick(G, net, st, a);
@@ -515,9 +523,10 @@ function chooseExit(G, net, st, a, slow) {
     const speed = ex.rapid && !slow ? 15 : 8;
     const need = (a.v * a.v - speed * speed) / (2 * b);
     if (s - a.s < need) continue;
+    if (!vacatePath(G, net, st, a, R, ex, false, true)) continue;
+    // The exit it takes: now the way beyond it, towards its stand.
     const out = vacatePath(G, net, st, a, R, ex);
     if (!out) continue;
-    if (ex.at + C.len * 0 > R.len) continue;
     return { ...ex, s, speed, out };
   }
   // The far end, then: whatever leaves there.
@@ -528,7 +537,7 @@ function chooseExit(G, net, st, a, slow) {
 const activeDirFor = (R, a) => R.dirs[a.dirK ?? 0];
 
 /** From a runway exit to clear of the zone: the steps, and where the tail is past the holding point. */
-function vacatePath(G, net, st, a, R, ex, force = false) {
+function vacatePath(G, net, st, a, R, ex, force = false, quick = false) {
   const others = force ? new Map() : routesAhead(net, st, a);
   const steps = []; let at = ex.v; let e = net.E.get(ex.e);
   let s = { e: e.id, d: e.a === at ? 1 : -1 };
@@ -570,7 +579,7 @@ function vacatePath(G, net, st, a, R, ex, force = false) {
   }
   if (past === null) return null;
   // With a stand to go to: beyond the holding point, the first part of the way there instead.
-  if (a.to && !force) {
+  if (a.to && !force && !quick) {
     const sd = net.standByRef.get(a.to);
     const iPast = (() => { let l = 0; for (let i = 0; i < steps.length; i++) { l += net.E.get(steps[i].e).len; if (l >= past - 0.01) return i; } return steps.length - 1; })();
     const head = steps.slice(0, iPast + 1);
@@ -732,7 +741,8 @@ export function command(G, net, st, cmd) {
 
 const NO = (why, x = {}) => ({ ok: false, why, ...x });
 
-export function applyCommand(G, net, st, cmd, bot) {
+export function applyCommand(G, net, st, cmd0, bot) {
+  const cmd = bot ? { ...cmd0, _bot: true } : cmd0;
   const a = cmd.id ? acOf(st, cmd.id) : null;
   if (cmd.id && !a) return NO('no-aircraft');
   const f = a?.fl ? flOf(st, a.fl) : null;
@@ -1030,6 +1040,7 @@ export function planTaxi(G, net, st, a, toV, opts = {}) {
   const forbid2 = hz ? (e, d) => e.zones.includes(hz) || e.rwy === hz || forbid(e, d) : forbid;
   const steps = findPath(net, cur, toV, { closed, allowLead, forbid: forbid2, via: opts.via, allowRwy: true, cost: opts.cost });
   if (!steps) {
+    if (opts.quick) return { why: 'route-blocked' };
     // Without the other routes, is there a way at all? Then it is only blocked for now.
     const any = findPath(net, cur, toV, { closed, allowLead, via: opts.via });
     return { why: any ? 'route-blocked' : 'no-route' };
@@ -1079,7 +1090,7 @@ function cmdTaxi(G, net, st, a, f, cmd) {
     const blocked = a.path[ib]?.e;
     if (blocked !== undefined) cost = (e) => (e.id === blocked || net.E.get(blocked).conflicts.includes(e.id) ? 900 : 0);
   }
-  const plan = planTaxi(G, net, st, a, toV, { stand, via: cmd.via, cost });
+  const plan = planTaxi(G, net, st, a, toV, { stand, via: cmd.via, cost, quick: !!cmd._bot });
   if (!plan.steps) return NO(plan.why);
   // The new path: what is under the body and the current step, then the route.
   const i0 = plan.i0;

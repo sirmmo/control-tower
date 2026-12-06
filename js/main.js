@@ -381,8 +381,16 @@ function frame(now) {
   lastFrame = now;
   if (S && !S.paused && !S.st.end && speed > 0 && !$('#game').hidden) {
     acc += dt * speed;
-    const n = Math.floor(acc);
-    if (n > 0) { acc -= n; E.run(S.net, S.st, n); afterRun(); }
+    // No more simulation in a frame than about 12 ms of work: a slow phone runs the clock slower
+    // than asked rather than stutter.
+    const n = Math.min(Math.floor(acc), Math.max(1, Math.floor(12 / (S.cost || 0.2))));
+    if (n > 0) {
+      const t0 = performance.now();
+      E.run(S.net, S.st, n);
+      S.cost = 0.8 * (S.cost || 0.2) + 0.2 * ((performance.now() - t0) / n);
+      acc = Math.min(acc - n, speed * 0.25);
+      afterRun();
+    }
   }
   if (S && !$('#game').hidden) {
     const look = { selected: ui.selected, frac: S.paused || speed === 0 ? 1 : Math.min(1, acc), light: daylight(S), fog: fogLevel(S), snow: S.st.winter ? 0.6 : 0, rain: S.st.flags?.gusts ? 0.5 : 0, t: now, route: ui.preview };
@@ -484,6 +492,11 @@ function actionsFor(a) {
     if (mine('approach') && a.state === 'stack') {
       const R = arrRunwayFor(a);
       if (R) { const g = releaseGap(G, S.net, st, a, R); add(t('act.release', { rwy: activeDir(S.net, st, R).des, gap: g.gap === Infinity ? '—' : g.gap, need: g.need }), { t: 'release', id: a.id, rwy: R.id }, g.gap >= g.need && g.back >= g.needBack ? 'go' : 'warn'); }
+    }
+    // A stand for it: the best free one that fits, in its area (contact first).
+    if (mine('ground') && !a.to && ['stack', 'final', 'landing', 'vacating', 'vacated', 'circuit', 'goaround'].includes(a.state)) {
+      const s = standFor(G, S.net, st, f, { self: a.id });
+      if (s) add(t('act.stand', { stand: s.ref }), { t: 'stand', id: a.id, ref: s.ref }, a.state === 'vacated' || a.state === 'vacating' ? 'go' : '');
     }
     if (mine('tower') && a.state === 'final' && !a.clr[a.rwy]) add(t('act.land', { rwy: S.net.rwyById.get(a.rwy).dirs[a.dirK].des }), { t: 'land', id: a.id }, 'go');
     if (mine('tower') && a.state === 'final') add(t('act.goaround'), { t: 'goaround', id: a.id }, 'warn');
@@ -762,7 +775,7 @@ function viewButton() {
 }
 function fitViews() {
   if (!S) return;
-  if (S.mode !== 'panel') { S.view.fit(phone() ? 4 : 10); if (!phone()) { const r = S.view; r.zoomAt(1.25, r.canvas.clientWidth / 2, r.canvas.clientHeight / 2); } }
+  if (S.mode !== 'panel') S.view.fitApron(phone() ? 4 : 10);
   if (S.mode !== 'airport') S.panel.fit(phone() ? 8 : 16);
 }
 function toggleView() {
@@ -827,7 +840,7 @@ function nextAnnouncement() {
   const first = own.length ? own[langTurn++ % own.length] : 'en';
   const say = [first, ...(first !== 'en' && S.langs.includes('en') ? ['en'] : [])];
   const texts = say.map((l) => E.texts(l)(`announce.${a.key}`, a.args(l)));
-  const local = !say.includes(settings.lang) ? E.texts(settings.lang)(`announce.${a.key}`, a.args(settings.lang)) : '';
+  const local = !say.includes(settings.lang) && !phone() ? E.texts(settings.lang)(`announce.${a.key}`, a.args(settings.lang)) : '';
   const sub = $('#subtitle');
   sub.innerHTML = `${esc(texts[0])}${local ? `<span class="sub">${esc(local)}</span>` : texts[1] && settings.lang === 'en' ? '' : ''}`;
   sub.hidden = false;

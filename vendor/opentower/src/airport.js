@@ -64,7 +64,8 @@ export function createAirportView(canvas, net, opts = {}) {
     return [(d * x - c * y) / det, (-bb * x + a * y) / det];
   };
   r.resize = () => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // A small screen draws at 1.5 pixels a pixel at most (sharp enough, and much cheaper).
+    const dpr = Math.min(canvas.clientWidth < 600 ? 1.5 : 2, window.devicePixelRatio || 1);
     const W = Math.round(canvas.clientWidth * dpr); const H = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; r.dirty = true; }
     r.dpr = dpr;
@@ -88,6 +89,24 @@ export function createAirportView(canvas, net, opts = {}) {
     r.cam = { u: (u0 + u1) / 2, v: (v0 + v1) / 2, z: Math.max(0.01, z) };
     r.minZ = r.cam.z * 0.5;
     r.touched = performance.now();
+  };
+  /** The aprons and the runway nearest them, closer than the whole field. */
+  r.fitApron = (pad = 12) => {
+    r.fit(pad);
+    if (!net.stands.length) return;
+    let u0 = Infinity; let u1 = -Infinity; let v0 = Infinity; let v1 = -Infinity;
+    const add = (x, y) => { const [u, v] = toAxis(x, y); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); };
+    for (const s of net.stands) if (s.contact || net.stands.length < 60) add(s.x, s.y);
+    if (!Number.isFinite(u0)) for (const s of net.stands) add(s.x, s.y);
+    const sx = net.stands.reduce((a, s) => a + s.x, 0) / net.stands.length; const sy = net.stands.reduce((a, s) => a + s.y, 0) / net.stands.length;
+    const R = [...net.runways].sort((a, b) => Math.hypot((a.p0[0] + a.p1[0]) / 2 - sx, (a.p0[1] + a.p1[1]) / 2 - sy) - Math.hypot((b.p0[0] + b.p1[0]) / 2 - sx, (b.p0[1] + b.p1[1]) / 2 - sy))[0];
+    const [ru, rv] = toAxis((R.p0[0] + R.p1[0]) / 2, (R.p0[1] + R.p1[1]) / 2);
+    v0 = Math.min(v0, rv); v1 = Math.max(v1, rv);
+    u0 = Math.min(u0, ru - 600); u1 = Math.max(u1, ru + 600);
+    const W = canvas.width; const H = canvas.height; const p = pad * r.dpr;
+    const [w, h] = r.orient === 0 ? [u1 - u0 + 200, v1 - v0 + 160] : [v1 - v0 + 160, u1 - u0 + 200];
+    const z = Math.min((W - 2 * p) / w, (H - 2 * p) / h);
+    if (z > r.cam.z) r.cam = { u: (u0 + u1) / 2, v: (v0 + v1) / 2, z: Math.min(z, 3 * r.dpr) };
   };
   r.zoomAt = (f, cssX, cssY) => {
     const X = cssX * r.dpr; const Y = cssY * r.dpr;
@@ -593,7 +612,9 @@ export function createAirportView(canvas, net, opts = {}) {
   function drawAircraft(ctx, m, a, pose, ui, light, tms) {
     const o = shapeOf(a.cat);
     const lv = (opts.livery && opts.livery(a)) || { body: '#f4f4f2', tail: '#3d6fb6', stripe: '#3d6fb6', engine: '#d8dade', wing: '#cfd3d8', belly: '#e7e8ea' };
-    const sc2 = 1 + pose.alt / 900;
+    // Zoomed out, an aircraft is drawn a little larger than life (at least about 18 pixels long), so it can be seen and tapped.
+    const minPx = 18 * r.dpr; const realPx = o.C.len * r.cam.z;
+    const sc2 = (1 + pose.alt / 900) * Math.min(2.6, Math.max(1, minPx / realPx));
     const ang2 = Math.atan2(pose.hy, pose.hx);
     // Shadow (off along the sun with height).
     const sh = 0.6 + pose.alt * 0.55;
@@ -601,6 +622,7 @@ export function createAirportView(canvas, net, opts = {}) {
     ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
     ctx.translate(pose.x + sh * 0.5, pose.y - sh * 0.8);
     ctx.rotate(ang2);
+    ctx.scale(sc2 / (1 + pose.alt / 900), sc2 / (1 + pose.alt / 900));
     ctx.fillStyle = pose.alt > 5 ? 'rgba(30,30,25,0.16)' : 'rgba(30,30,25,0.28)';
     ctx.fill(o.all);
     ctx.restore();
@@ -609,6 +631,16 @@ export function createAirportView(canvas, net, opts = {}) {
     ctx.translate(pose.x, pose.y);
     ctx.rotate(ang2);
     ctx.scale(sc2, sc2);
+    // Small on screen: the silhouette and the tail's colour only.
+    if (realPx * sc2 < 34 * r.dpr && ui.selected !== a.id) {
+      ctx.fillStyle = lv.wing || '#cfd3d8'; ctx.fill(o.all);
+      ctx.fillStyle = lv.body || '#f4f4f2'; ctx.fill(o.fus);
+      ctx.fillStyle = lv.tail; ctx.fillRect(-o.C.len / 2, -o.sh.fw / 2, o.C.len * 0.28, o.sh.fw);
+      if (light < 0.999) { const [cr, cg, cb] = sky(Math.min(1, light + (a.air ? 0.15 : 0.38))); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${cr},${cg},${cb})`; ctx.fill(o.all); ctx.globalCompositeOperation = 'source-over'; }
+      ctx.restore();
+      lights(a, pose, o, sc2, light, tms, m);
+      return;
+    }
     ctx.fillStyle = lv.wing || '#cfd3d8'; ctx.fill(o.wings);
     ctx.fillStyle = lv.tailplane || lv.wing || '#cfd3d8'; ctx.fill(o.tail);
     ctx.fillStyle = lv.engine || '#d8dade'; ctx.fill(o.eng);
@@ -638,6 +670,11 @@ export function createAirportView(canvas, net, opts = {}) {
     // Selected: a ring.
     if (ui.selected === a.id) { ctx.strokeStyle = '#ffcf33'; ctx.lineWidth = Math.max(0.8, 2 / r.scale()); ctx.beginPath(); ctx.arc(0, 0, Math.max(o.C.span, L) * 0.62, 0, Math.PI * 2); ctx.stroke(); }
     ctx.restore();
+    lights(a, pose, o, sc2, light, tms, m);
+  }
+
+  function lights(a, pose, o, sc2, light, tms, m) {
+    const L = o.C.len;
     // Lights: nav (red left, green right, white tail), beacon and strobes (screen space glows).
     const engines = !['static', 'parked'].includes(a.state) && !(a.state === 'ready');
     const night = 1 - light;
@@ -653,7 +690,7 @@ export function createAirportView(canvas, net, opts = {}) {
         if (['roll', 'final', 'landing', 'lined', 'airborne', 'goaround'].includes(a.state)) { const [x, y] = toW(L / 2 + 14, 0); glow(glowSprite.flood, x, y, 14); }
       } else if (night > 0.3) { glow(glowSprite.white, ...toW(-L / 2, 0), 1.5); }
     }
-  }
+    }
 
   // Vehicles: a box with a cab, in world metres.
   function vehicle(ctx, m, x, y, hx, hy, len, wid, col, cab = '#334') {
@@ -666,6 +703,14 @@ export function createAirportView(canvas, net, opts = {}) {
   }
 
   // ---- Drawing -----------------------------------------------------------------------------------
+  // Only the part of a cached layer that is on screen.
+  function blit(ctx, img, p, W, H) {
+    const k = p.k;
+    const sx = Math.max(0, -p.X / k); const sy = Math.max(0, -p.Y / k);
+    const sw = Math.min(img.width - sx, W / k - Math.max(0, p.X / k) + 1); const sh = Math.min(img.height - sy, H / k - Math.max(0, p.Y / k) + 1);
+    if (sw <= 0 || sh <= 0) return;
+    ctx.drawImage(img, sx, sy, sw, sh, Math.max(0, p.X), Math.max(0, p.Y), sw * k, sh * k);
+  }
   let glows = [];
   r.draw = (st, ui = {}) => {
     r.resize();
@@ -679,7 +724,7 @@ export function createAirportView(canvas, net, opts = {}) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.fillStyle = C.land; ctx.fillRect(0, 0, W, H);
-    ctx.drawImage(layers.ground, p.X, p.Y, p.w, p.h);
+    blit(ctx, layers.ground, p, W, H);
     // Night: the sky's colour over the ground, then its lights.
     if (light < 0.999) {
       const [cr, cg, cb] = sky(light);
@@ -687,7 +732,7 @@ export function createAirportView(canvas, net, opts = {}) {
       ctx.globalCompositeOperation = 'source-over';
       if (night && layers.lights && layers.cam?.lights) {
         ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, (0.55 - light) * 3);
-        ctx.drawImage(layers.lights, p.X, p.Y, p.w, p.h);
+        blit(ctx, layers.lights, p, W, H);
         ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       }
     }
@@ -811,8 +856,11 @@ export function createAirportView(canvas, net, opts = {}) {
       if (opts.label) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.font = `600 ${Math.round(11 * r.dpr)}px ${font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        const far = r.scale() < 0.22;
         for (const a of st.ac) {
           if (a.state === 'static' || (a.state === 'parked' && ui.selected !== a.id)) continue;
+          // From far away: only the selected one, and those on final.
+          if (far && ui.selected !== a.id && a.state !== 'final') continue;
           const pose = poseOf(a, st, frac); if (!pose) continue;
           const [X, Y] = r.toScreen(pose.x, pose.y, m);
           if (X < -50 || Y < -20 || X > W + 50 || Y > H + 20) continue;

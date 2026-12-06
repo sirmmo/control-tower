@@ -245,6 +245,7 @@ release = "Release {rwy} ({gap}/{need}″)"
 land = "Land {rwy}"
 goaround = "Go around"
 taxi_stand = "Taxi to {stand}"
+stand = "Stand {stand}"
 cross = "Cross {rwy}"
 
 [toast]

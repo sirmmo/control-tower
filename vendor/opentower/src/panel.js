@@ -40,7 +40,7 @@ export function createPanel(canvas, net, opts = {}) {
   r.toScreen = (x, y, m = r.matrix()) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
   r.toWorld = (X, Y) => { const [a, b, c, d, e, f] = r.matrix(); const det = a * d - b * c; const x = X - e; const y = Y - f; return [(d * x - c * y) / det, (-b * x + a * y) / det]; };
   r.resize = () => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(canvas.clientWidth < 600 ? 1.5 : 2, window.devicePixelRatio || 1);
     const W = Math.round(canvas.clientWidth * dpr); const H = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     r.dpr = dpr;
@@ -95,6 +95,66 @@ export function createPanel(canvas, net, opts = {}) {
     return { crossings, overlaps, blocks: list.length };
   };
 
+  // The picture that does not change from frame to frame (free blocks, runways, stands, letters),
+  // drawn once for a camera and reused.
+  let cache = null; let cacheKey = '';
+  function staticLayer(W, H, m, dpr, z) {
+    const key = `${W}|${H}|${m.map((x) => x.toFixed(3)).join(',')}`;
+    if (cache && key === cacheKey) return cache;
+    if (!cache) cache = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(W, H) : document.createElement('canvas');
+    if (cache.width !== W || cache.height !== H) { cache.width = W; cache.height = H; }
+    cacheKey = key;
+    const ctx = cache.getContext('2d');
+    const S = (x, y) => r.toScreen(x, y, m);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = K.bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = K.grid; ctx.lineWidth = 1;
+    const step = 500 * z;
+    if (step > 20) { const [ox, oy] = S(0, 0); ctx.beginPath(); for (let x = ((ox % step) + step) % step; x < W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = ((oy % step) + step) % step; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke(); }
+    // Runways: bars.
+    for (const R of net.runways) {
+      const [a, b] = [S(...R.p0), S(...R.p1)];
+      ctx.lineCap = 'butt';
+      ctx.strokeStyle = K.rwyEdge; ctx.lineWidth = Math.max(8 * dpr, R.width * z) + 4 * dpr; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+      ctx.strokeStyle = K.rwy; ctx.lineWidth = Math.max(8 * dpr, R.width * z); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+      ctx.strokeStyle = '#8796a0'; ctx.lineWidth = dpr; ctx.setLineDash([6 * dpr, 6 * dpr]); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const lw = Math.max(1.5, Math.min(4, z * 9));
+    ctx.lineCap = 'round';
+    for (const e of net.E.values()) {
+      if (e.kind === 'rwy') continue;
+      const w = (e.kind === 'lead' ? 0.6 : e.kind === 'tl' ? 0.8 : 1) * lw * dpr;
+      const [a, b] = seg.get(e.id); const A = S(...a); const B = S(...b);
+      ctx.strokeStyle = e.zones.length ? K.zone : e.kind === 'lead' ? '#2f3c44' : K.free; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke();
+    }
+    // Taxiway letters.
+    if (z > 0.18) {
+      ctx.font = `600 ${Math.round(10 * dpr)}px ${font}`; ctx.fillStyle = '#9aa9b1'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const lab = [];
+      for (const e of net.E.values()) {
+        if (e.kind !== 'twy' || !e.ref || e.len < 120) continue;
+        const [a, b] = seg.get(e.id); const M = S((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        if (M[0] < 0 || M[1] < 0 || M[0] > W || M[1] > H) continue;
+        if (lab.some(([x, y, ref]) => Math.hypot(x - M[0], y - M[1]) < (ref === e.ref ? 160 : 26) * dpr)) continue;
+        lab.push([M[0], M[1], e.ref]);
+        ctx.fillText(e.ref, M[0], M[1] - 8 * dpr);
+      }
+    }
+    // Stand numbers.
+    if (z * 30 > 9) {
+      ctx.font = `${Math.round(9 * dpr)}px ${font}`; ctx.fillStyle = K.dim;
+      const placed = [];
+      for (const s of net.stands) {
+        const [X, Y] = S(s.x, s.y);
+        if (X < -20 || Y < -20 || X > W + 20 || Y > H + 20) continue;
+        const q = Math.max(2.5, Math.min(6, z * 10)) * dpr;
+        if (!placed.some(([a, b]) => Math.abs(a - X) < 16 * dpr && Math.abs(b - Y) < 10 * dpr)) { placed.push([X, Y]); ctx.fillText(s.ref, X, Y + q + 7 * dpr); }
+      }
+    }
+    return cache;
+  }
+
   r.draw = (st, ui = {}) => {
     r.resize();
     const ctx = canvas.getContext('2d');
@@ -102,11 +162,8 @@ export function createPanel(canvas, net, opts = {}) {
     const m = r.matrix();
     const S = (x, y) => r.toScreen(x, y, m);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = K.bg; ctx.fillRect(0, 0, W, H);
-    // A faint grid, 500 m.
-    ctx.strokeStyle = K.grid; ctx.lineWidth = 1;
-    const z = r.cam.z; const step = 500 * z;
-    if (step > 20) { const [ox, oy] = S(0, 0); ctx.beginPath(); for (let x = ((ox % step) + step) % step; x < W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = ((oy % step) + step) % step; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke(); }
+    ctx.drawImage(staticLayer(W, H, m, dpr, r.cam.z), 0, 0);
+    const z = r.cam.z;
     const claims = st?.claims || { e: {}, v: {} };
     const under = new Map();
     if (st) for (const a of st.ac) { if (!a.path?.length) continue; const tail = a.s - a.L; for (let i = 0; i < a.path.length; i++) { const s0 = a.cum[i]; const s1 = s0 + net.E.get(a.path[i].e).len; if (s1 >= tail && s0 <= a.s) under.set(a.path[i].e, a.id); } }
@@ -117,9 +174,7 @@ export function createPanel(canvas, net, opts = {}) {
       const busy = st && st.ac.some((x) => ['roll', 'landing', 'lineup', 'lined', 'vacating', 'stopped'].includes(x.state) && x.rwy === R.id);
       const closed = st?.rw?.[R.id]?.closed;
       ctx.lineCap = 'butt';
-      ctx.strokeStyle = closed ? '#4a2a1a' : K.rwyEdge; ctx.lineWidth = Math.max(8 * dpr, R.width * z) + 4 * dpr; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
-      ctx.strokeStyle = busy ? '#5a2320' : K.rwy; ctx.lineWidth = Math.max(8 * dpr, R.width * z); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
-      ctx.strokeStyle = '#8796a0'; ctx.lineWidth = dpr; ctx.setLineDash([6 * dpr, 6 * dpr]); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); ctx.setLineDash([]);
+      if (busy || closed) { ctx.strokeStyle = closed ? 'rgba(255,154,31,0.35)' : 'rgba(255,90,74,0.32)'; ctx.lineWidth = Math.max(8 * dpr, R.width * z); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }
       // Designators at the ends, the active direction brighter, with an arrow.
       ctx.font = `700 ${Math.round(13 * dpr)}px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const act = st ? st.rw[R.id]?.dir : 0;
@@ -141,13 +196,17 @@ export function createPanel(canvas, net, opts = {}) {
     // Blocks.
     ctx.lineCap = 'round';
     const draw = (e, col, w, dash) => { const [a, b] = seg.get(e.id); const A = S(...a); const B = S(...b); ctx.strokeStyle = col; ctx.lineWidth = w; if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); if (dash) ctx.setLineDash([]); };
-    for (const e of net.E.values()) {
-      if (e.kind === 'rwy') continue;
+    for (const [eid, holder] of Object.entries(claims.e)) {
+      const e = net.E.get(Number(eid));
+      if (!e || e.kind === 'rwy') continue;
       const w = (e.kind === 'lead' ? 0.6 : e.kind === 'tl' ? 0.8 : 1) * lw * dpr;
-      let col = e.zones.length ? K.zone : e.kind === 'lead' ? '#2f3c44' : K.free;
-      if (claims.e[e.id] !== undefined) { const who = st.ac.find((x) => x.id === claims.e[e.id]); col = who && ['parked', 'ready', 'static'].includes(who.state) ? '#56656e' : under.get(e.id) ? K.occupied : K.reserved; }
+      const who = st.ac.find((x) => x.id === holder);
+      const col = who && ['parked', 'ready', 'static'].includes(who.state) ? '#56656e' : under.get(e.id) ? K.occupied : K.reserved;
       draw(e, col, w);
-      if (st?.closed?.e[e.id] !== undefined) { const [a, b] = seg.get(e.id); const M = S((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); ctx.strokeStyle = K.closed; ctx.lineWidth = 2 * dpr; const q = 5 * dpr; ctx.beginPath(); ctx.moveTo(M[0] - q, M[1] - q); ctx.lineTo(M[0] + q, M[1] + q); ctx.moveTo(M[0] - q, M[1] + q); ctx.lineTo(M[0] + q, M[1] - q); ctx.stroke(); }
+    }
+    for (const eid of Object.keys(st?.closed?.e || {})) {
+      const e = net.E.get(Number(eid)); if (!e) continue;
+      { const [a, b] = seg.get(e.id); const M = S((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); ctx.strokeStyle = K.closed; ctx.lineWidth = 2 * dpr; const q = 5 * dpr; ctx.beginPath(); ctx.moveTo(M[0] - q, M[1] - q); ctx.lineTo(M[0] + q, M[1] + q); ctx.moveTo(M[0] - q, M[1] + q); ctx.lineTo(M[0] + q, M[1] - q); ctx.stroke(); }
     }
     // Junctions held.
     for (const [vid, who] of Object.entries(claims.v)) { const v = V.get(Number(vid)); const [X, Y] = S(v.x, v.y); ctx.fillStyle = under.size && [...under.values()].includes(who) ? K.occupied : K.reserved; ctx.beginPath(); ctx.arc(X, Y, 2.2 * dpr, 0, Math.PI * 2); ctx.fill(); }
@@ -173,9 +232,7 @@ export function createPanel(canvas, net, opts = {}) {
       if (ui.selected && z > 0.25 && h.twy) { ctx.font = `${Math.round(9 * dpr)}px ${font}`; ctx.fillStyle = K.dim; ctx.textAlign = 'left'; ctx.fillText(h.twy, X + 7 * dpr, Y - 6 * dpr); }
     }
     // Stands.
-    const showRefs = z * 30 > 9;
     ctx.font = `${Math.round(9 * dpr)}px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const placed = [];
     for (const s of net.stands) {
       const [X, Y] = S(s.x, s.y);
       if (X < -20 || Y < -20 || X > W + 20 || Y > H + 20) continue;
@@ -184,19 +241,6 @@ export function createPanel(canvas, net, opts = {}) {
       const q = Math.max(2.5, Math.min(6, z * 10)) * dpr;
       ctx.strokeStyle = res ? K.arr : s.contact ? '#8fb6c9' : K.stand; ctx.lineWidth = dpr;
       if (taken) { ctx.fillStyle = K.standTaken; ctx.fillRect(X - q, Y - q, 2 * q, 2 * q); } else ctx.strokeRect(X - q, Y - q, 2 * q, 2 * q);
-      if (showRefs && !placed.some(([a, b]) => Math.abs(a - X) < 16 * dpr && Math.abs(b - Y) < 10 * dpr)) { placed.push([X, Y]); ctx.fillStyle = K.dim; ctx.fillText(s.ref, X, Y + q + 7 * dpr); }
-    }
-    // Taxiway letters.
-    if (z > 0.18) {
-      ctx.font = `600 ${Math.round(10 * dpr)}px ${font}`; ctx.fillStyle = '#9aa9b1';
-      const lab = [];
-      for (const e of net.E.values()) {
-        if (e.kind !== 'twy' || !e.ref || e.len < 120) continue;
-        const [a, b] = seg.get(e.id); const M = S((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-        if (lab.some(([x, y, ref]) => Math.hypot(x - M[0], y - M[1]) < (ref === e.ref ? 160 : 26) * dpr)) continue;
-        lab.push([M[0], M[1], e.ref]);
-        ctx.fillText(e.ref, M[0], M[1] - 8 * dpr);
-      }
     }
     // Aircraft: arrows and data blocks.
     if (st) {

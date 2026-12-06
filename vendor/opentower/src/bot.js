@@ -24,6 +24,8 @@ const xPos = (net, a) => pointAt(net, a, a.s).p;
 
 export function decide(G, net, st, pos = { ground: true, tower: true, approach: true }) {
   const out = [];
+  const later = (a) => a.botNext !== undefined && st.t < a.botNext;
+  st.later = later;
   if (pos.approach) approach(G, net, st, out);
   if (pos.tower) tower(G, net, st, out);
   if (pos.ground) ground(G, net, st, out);
@@ -91,7 +93,7 @@ function tower(G, net, st, out) {
   }
   // Crossings.
   for (const a of st.ac) {
-    if (!['taxi', 'taxi-in'].includes(a.state) || !a.blocked?.startsWith('zone:') || a.v > 0.5) continue;
+    if (!['taxi', 'taxi-in'].includes(a.state) || !a.blocked?.startsWith('zone:') || a.v > 0.5 || st.later(a)) continue;
     const R = net.rwyById.get(a.blocked.slice(5));
     if (!R || (st.rw[R.id].closed && st.rw[R.id].closed !== true)) continue;
     if (st.rw[R.id].use === 'off') { out.push({ t: 'cross', id: a.id }); continue; }
@@ -142,13 +144,13 @@ function ground(G, net, st, out) {
   }
   // Arrivals leaving the runway (or clear of it): taxi in, once their stand is free.
   for (const a of st.ac) {
-    if (!['vacated', 'vacating', 'landing'].includes(a.state) || !a.to || a.pendingTaxi || !standFree(net, st, net.standByRef.get(a.to), a.id)) continue;
+    if (!['vacated', 'vacating', 'landing'].includes(a.state) || !a.to || a.pendingTaxi || st.later(a) || !standFree(net, st, net.standByRef.get(a.to), a.id)) continue;
     if (a.state === 'landing' && a.v > 30) continue;
     out.push({ t: 'taxi', id: a.id, stand: a.to });
   }
   // Departures: de-ice, push and taxi.
   const queued = (R) => st.ac.filter((x) => ['taxi', 'holding', 'lineup', 'lined', 'push', 'pushed'].includes(x.state) && x.depRwy === R.id).length;
-  const ready = st.ac.filter((a) => a.state === 'ready' && !a.wait).sort((x, y) => (x.readyT ?? 0) - (y.readyT ?? 0));
+  const ready = st.ac.filter((a) => a.state === 'ready' && !a.wait && !st.later(a)).sort((x, y) => (x.readyT ?? 0) - (y.readyT ?? 0));
   for (const a of ready) {
     if (pushes >= 2) break;
     const f = flOf(st, a.fl);
@@ -186,6 +188,7 @@ function ground(G, net, st, out) {
   }
   // Pushed aircraft with no route yet; aircraft held up for long: another way.
   for (const a of st.ac) {
+    if (st.later(a)) continue;
     if (a.state === 'pushed' && !a.pendingTaxi) {
       const plan = departurePlan(G, net, st, a);
       if (plan) { a.depRwy = plan.R.id; out.push({ t: 'taxi', id: a.id, to: plan.hold }); }

@@ -245,6 +245,7 @@ release = "Rilascia {rwy} ({gap}/{need}″)"
 land = "Atterra {rwy}"
 goaround = "Riattacca"
 taxi_stand = "Rulla a {stand}"
+stand = "Piazzola {stand}"
 cross = "Attraversa {rwy}"
 
 [toast]
