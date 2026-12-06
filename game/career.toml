@@ -115,8 +115,8 @@ wind = [120, 3]
 runways = { "12/30" = { dir = "12", use = "mixed" } }
 flags = { fog = 1 }
 date = "20261117"
-lvp_closed = ["T"]
-stars = [-190, -85, -20]
+lvp_closed = ["V"]
+stars = [-50, 16, 54]
 
 [[day]]
 id = "linate-sera"

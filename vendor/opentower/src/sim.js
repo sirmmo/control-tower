@@ -1118,16 +1118,16 @@ function cmdTaxi(G, net, st, a, f, cmd) {
   f.state = arr ? 'taxi-in' : 'taxi';
   if (wasHolding) { delete a.holdAt; }
   a.dest = toV;
-  log(st, 'taxi', { cs: a.cs, to: stand ? stand.ref : placeName(net, toV) });
+  log(st, 'taxi', { cs: a.cs, to: stand ? stand.ref : placeName(net, toV, st) });
   return { ok: true, len: Math.round(pathLen(net, plan.steps)) };
 }
 
 /** A name for a place: a holding point by its taxiway and runway, a stand by its ref. */
-export function placeName(net, v) {
+export function placeName(net, v, st = null) {
   const V = net.V.get(v);
   if (V.stand) return V.stand;
   const h = net.holdByV.get(v);
-  if (h) return `${h.twy || '?'} ${h.rwy}`;
+  if (h) return `${h.twy || '?'} ${st ? net.rwyById.get(h.rwy).dirs[st.rw[h.rwy].dir].des : h.rwy}`;
   return String(v);
 }
 

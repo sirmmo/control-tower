@@ -197,8 +197,13 @@ button.toggle[aria-pressed="true"] { background: linear-gradient(#5fe08a, #2fb86
   .clock { font-size: 18px; min-width: 64px; padding: 0 4px; }
   .speeds button { min-width: 32px; padding: 4px 4px; font-size: 14px; }
   .score { font-size: 15px; }
+  .score span { display: none; }
   .score b { font-size: 18px; }
-  .topbar .toggle { font-size: 14px; padding: 4px 7px; }
+  .topbar .toggle { font-size: 13px; padding: 4px 6px; }
+  .topbar .icon-t { min-width: 30px; padding: 4px 6px; }
+  .topbar .icon { padding: 4px 8px; }
+  .where { flex: 1 1 60px; }
+  .where b { max-width: none; }
   .subtitle-bar { top: 52px; font-size: 13px; padding: 5px 9px; width: calc(100% - 66px); left: 8px; transform: none; }
   .radio-bar { font-size: 13px; padding: 5px 9px; width: calc(100% - 16px); left: 8px; transform: none; bottom: 8px; }
   .strip .cs { font-size: 17px; }

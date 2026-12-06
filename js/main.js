@@ -484,7 +484,7 @@ function actionsFor(a) {
       add(t('act.push'), { t: 'push', id: a.id, then: p ? { to: p.hold } : undefined }, 'go');
       add(t(a.wait ? 'act.release_hold' : 'act.hold_gate'), { t: 'wait', id: a.id, on: !a.wait });
     }
-    if (mine('ground') && a.state === 'pushed') { const p = departurePlan(G, S.net, st, a, true); if (p) add(t('act.taxi_to', { to: placeName(S.net, p.hold) }), { t: 'taxi', id: a.id, to: p.hold }, 'go'); }
+    if (mine('ground') && a.state === 'pushed') { const p = departurePlan(G, S.net, st, a, true); if (p) add(t('act.taxi_to', { to: placeName(S.net, p.hold, st) }), { t: 'taxi', id: a.id, to: p.hold }, 'go'); }
     if (mine('ground') && ['taxi'].includes(a.state) && !a.blocked?.startsWith('zone:')) add(t('act.stop'), { t: 'hold', id: a.id });
     if (mine('tower') && a.state === 'holding') { add(t('act.takeoff'), { t: 'takeoff', id: a.id }, 'go'); add(t('act.lineup'), { t: 'lineup', id: a.id }); }
     if (mine('tower') && a.state === 'lined') add(t('act.takeoff'), { t: 'takeoff', id: a.id }, 'go');
@@ -573,7 +573,7 @@ function tap(x, y, r) {
     return;
   }
   if (h.kind === 'hold') {
-    if (a && mine('ground') && ['pushed', 'taxi', 'holding', 'vacated', 'taxi-in'].includes(a.state)) { const r2 = cmd({ t: 'taxi', id: a.id, to: h.id }); if (r2.ok) toast(t('toast.taxi', { cs: a.cs, to: placeName(S.net, h.id) }), 'ok'); return; }
+    if (a && mine('ground') && ['pushed', 'taxi', 'holding', 'vacated', 'taxi-in'].includes(a.state)) { const r2 = cmd({ t: 'taxi', id: a.id, to: h.id }); if (r2.ok) toast(t('toast.taxi', { cs: a.cs, to: placeName(S.net, h.id, S.st) }), 'ok'); return; }
     const hd = S.net.holdByV.get(h.id);
     toast(t('toast.hold_info', { twy: hd.twy || '?', rwy: S.net.rwyById.get(hd.rwy).dirs[S.st.rw[hd.rwy].dir].des }), 'info');
     return;

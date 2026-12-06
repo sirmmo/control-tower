@@ -38,6 +38,8 @@ export function sky(light) {
   return SKY[SKY.length - 1][1];
 }
 
+/** A colour a little darker (k < 1) or lighter. */
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(v * k)))); return `rgb(${c[0]},${c[1]},${c[2]})`; };
 const flatPts = (f) => { const o = []; for (let i = 0; i + 1 < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h; };
 
@@ -580,6 +582,7 @@ export function createAirportView(canvas, net, opts = {}) {
   }
   /** Where an aircraft is drawn: { x, y, hx, hy (unit heading of the nose), alt }. */
   function poseOf(a, st, frac) {
+    if (a.state === 'circuit' || a.state === 'stack') return null;
     if (a.air) {
       if (a.state === 'final') {
         const R = net.rwyById.get(a.rwy); const D = R.dirs[a.dirK];
@@ -617,13 +620,13 @@ export function createAirportView(canvas, net, opts = {}) {
     const sc2 = (1 + pose.alt / 900) * Math.min(2.6, Math.max(1, minPx / realPx));
     const ang2 = Math.atan2(pose.hy, pose.hx);
     // Shadow (off along the sun with height).
-    const sh = 0.6 + pose.alt * 0.55;
+    const sh = 1.8 + pose.alt * 0.55;
     ctx.save();
     ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
     ctx.translate(pose.x + sh * 0.5, pose.y - sh * 0.8);
     ctx.rotate(ang2);
     ctx.scale(sc2 / (1 + pose.alt / 900), sc2 / (1 + pose.alt / 900));
-    ctx.fillStyle = pose.alt > 5 ? 'rgba(30,30,25,0.16)' : 'rgba(30,30,25,0.28)';
+    ctx.fillStyle = pose.alt > 5 ? 'rgba(30,30,25,0.16)' : 'rgba(25,25,20,0.34)';
     ctx.fill(o.all);
     ctx.restore();
     ctx.save();
@@ -633,7 +636,8 @@ export function createAirportView(canvas, net, opts = {}) {
     ctx.scale(sc2, sc2);
     // Small on screen: the silhouette and the tail's colour only.
     if (realPx * sc2 < 34 * r.dpr && ui.selected !== a.id) {
-      ctx.fillStyle = lv.wing || '#cfd3d8'; ctx.fill(o.all);
+      ctx.strokeStyle = 'rgba(35,40,46,0.7)'; ctx.lineWidth = (1.4 * r.dpr) / (r.cam.z * sc2); ctx.stroke(o.all);
+      ctx.fillStyle = shade(lv.wing || '#cfd3d8', 0.82); ctx.fill(o.all);
       ctx.fillStyle = lv.body || '#f4f4f2'; ctx.fill(o.fus);
       ctx.fillStyle = lv.tail; ctx.fillRect(-o.C.len / 2, -o.sh.fw / 2, o.C.len * 0.28, o.sh.fw);
       if (light < 0.999) { const [cr, cg, cb] = sky(Math.min(1, light + (a.air ? 0.15 : 0.38))); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${cr},${cg},${cb})`; ctx.fill(o.all); ctx.globalCompositeOperation = 'source-over'; }
@@ -641,8 +645,11 @@ export function createAirportView(canvas, net, opts = {}) {
       lights(a, pose, o, sc2, light, tms, m);
       return;
     }
-    ctx.fillStyle = lv.wing || '#cfd3d8'; ctx.fill(o.wings);
-    ctx.fillStyle = lv.tailplane || lv.wing || '#cfd3d8'; ctx.fill(o.tail);
+    // An outline a screen pixel wide, so the aircraft stands out of the concrete.
+    ctx.strokeStyle = 'rgba(35,40,46,0.75)'; ctx.lineWidth = (1.6 * r.dpr) / (r.cam.z * sc2); ctx.lineJoin = 'round';
+    ctx.stroke(o.all);
+    ctx.fillStyle = shade(lv.wing || '#cfd3d8', 0.82); ctx.fill(o.wings);
+    ctx.fillStyle = shade(lv.tailplane || lv.wing || '#cfd3d8', 0.82); ctx.fill(o.tail);
     ctx.fillStyle = lv.engine || '#d8dade'; ctx.fill(o.eng);
     ctx.fillStyle = lv.body || '#f4f4f2'; ctx.fill(o.fus);
     // The airline's colours from above: the fin along the rear fuselage, a cheatline, the nose.
@@ -660,8 +667,8 @@ export function createAirportView(canvas, net, opts = {}) {
     if (lv.engineAccent) { ctx.fillStyle = lv.engineAccent; for (const e of o.sh.engines) ctx.fillRect(e.x + e.len / 2 - e.len * 0.25, e.y - e.wid / 2, e.len * 0.25, e.wid); }
     // Cockpit windows.
     ctx.fillStyle = '#26323a'; ctx.beginPath(); ctx.moveTo(L / 2 - fw * 0.25, 0); ctx.lineTo(L / 2 - fw * 0.85, fw * 0.32); ctx.lineTo(L / 2 - fw * 0.85, -fw * 0.32); ctx.closePath(); ctx.fill();
-    // Outline, when close.
-    if (r.scale() > 1.3) { ctx.strokeStyle = 'rgba(40,40,40,0.35)'; ctx.lineWidth = 0.12; ctx.stroke(o.fus); ctx.stroke(o.wings); }
+    // The fuselage's outline over the wings.
+    ctx.strokeStyle = 'rgba(35,40,46,0.55)'; ctx.lineWidth = (1.1 * r.dpr) / (r.cam.z * sc2); ctx.stroke(o.fus);
     // At night, a lighter shade of the sky over the aircraft (floodlit, it stands out of the dark).
     if (light < 0.999) {
       const [cr, cg, cb] = sky(Math.min(1, light + (a.air ? 0.15 : 0.38)));
@@ -810,7 +817,8 @@ export function createAirportView(canvas, net, opts = {}) {
             }
           } else if (s && (a.state === 'ready' || (a.state === 'parked' && a.readyT && st.t > a.readyT - 1800))) {
             // A bus beside a remote stand while it boards.
-            vehicle(ctx, m, pose.x - pose.hy * 14 + pose.hx * 8, pose.y + pose.hx * 14 + pose.hy * 8, pose.hx, pose.hy, 12, 2.6, '#4f86c6', '#24384f');
+            { const Cc = CATEGORIES[a.cat]; const off = Cc.span * 0.32 + 3; const fwd = Cc.len * 0.32;
+              vehicle(ctx, m, pose.x + pose.hy * off + pose.hx * fwd, pose.y - pose.hx * off + pose.hy * fwd, pose.hx, pose.hy, 12, 2.6, '#4f86c6', '#24384f'); }
           }
         }
         // De-icing rigs.
