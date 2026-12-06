@@ -1,0 +1,8 @@
+# Control Tower: les annonces du terminal en français (Bruxelles, Paris).
+
+[announce]
+boarding = "Le vol {airline} {number} à destination de {place}, départ prévu à {time}, est à l'embarquement porte {gate}."
+boarding_bus = "Le vol {airline} {number} à destination de {place}, départ prévu à {time}, est à l'embarquement. Les passagers sont priés de se présenter à la porte indiquée."
+final_call = "Dernier appel pour le vol {airline} {number} à destination de {place}. Les passagers sont priés de se présenter immédiatement à l'embarquement."
+delay = "Nous vous informons que le vol {airline} {number} à destination de {place} partira avec un retard d'environ {minutes} minutes. Nous vous prions de nous excuser."
+landed = "Le vol {airline} {number} en provenance de {place} vient d'atterrir."

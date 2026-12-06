@@ -1,0 +1,6 @@
+_dev/
+data/osm/
+node_modules/
+_site/
+_wavedash/
+.sim/

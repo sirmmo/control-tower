@@ -1,0 +1,558 @@
+# Where the flights go and come from: real places (their names as plain words; no route is
+# claimed to be any real airline's). area: S inside the Schengen area, N outside; long: long-haul.
+# names: as the terminal announces them, in each language (English when a language has none).
+
+[[place]]
+id = "roma"
+area = "S"
+names = { it = "Roma", en = "Rome", fr = "Rome", de = "Rom", nl = "Rome" }
+
+[[place]]
+id = "milano"
+area = "S"
+names = { it = "Milano", en = "Milan", fr = "Milan", de = "Mailand", nl = "Milaan" }
+
+[[place]]
+id = "napoli"
+area = "S"
+names = { it = "Napoli", en = "Naples", fr = "Naples", de = "Neapel", nl = "Napels" }
+
+[[place]]
+id = "catania"
+area = "S"
+names = { it = "Catania", en = "Catania", fr = "Catania", de = "Catania", nl = "Catania" }
+
+[[place]]
+id = "palermo"
+area = "S"
+names = { it = "Palermo", en = "Palermo", fr = "Palermo", de = "Palermo", nl = "Palermo" }
+
+[[place]]
+id = "cagliari"
+area = "S"
+names = { it = "Cagliari", en = "Cagliari", fr = "Cagliari", de = "Cagliari", nl = "Cagliari" }
+
+[[place]]
+id = "bari"
+area = "S"
+names = { it = "Bari", en = "Bari", fr = "Bari", de = "Bari", nl = "Bari" }
+
+[[place]]
+id = "brindisi"
+area = "S"
+names = { it = "Brindisi", en = "Brindisi", fr = "Brindisi", de = "Brindisi", nl = "Brindisi" }
+
+[[place]]
+id = "torino"
+area = "S"
+names = { it = "Torino", en = "Turin", fr = "Turin", de = "Turin", nl = "Turijn" }
+
+[[place]]
+id = "venezia"
+area = "S"
+names = { it = "Venezia", en = "Venice", fr = "Venise", de = "Venedig", nl = "Venetië" }
+
+[[place]]
+id = "lamezia"
+area = "S"
+names = { it = "Lamezia Terme", en = "Lamezia Terme", fr = "Lamezia Terme", de = "Lamezia Terme", nl = "Lamezia Terme" }
+
+[[place]]
+id = "olbia"
+area = "S"
+names = { it = "Olbia", en = "Olbia", fr = "Olbia", de = "Olbia", nl = "Olbia" }
+
+[[place]]
+id = "trieste"
+area = "S"
+names = { it = "Trieste", en = "Trieste", fr = "Trieste", de = "Trieste", nl = "Trieste" }
+
+[[place]]
+id = "bologna"
+area = "S"
+names = { it = "Bologna", en = "Bologna", fr = "Bologne", de = "Bologna", nl = "Bologna" }
+
+[[place]]
+id = "reggio"
+area = "S"
+names = { it = "Reggio Calabria", en = "Reggio Calabria", fr = "Reggio Calabria", de = "Reggio Calabria", nl = "Reggio Calabria" }
+
+[[place]]
+id = "paris"
+area = "S"
+names = { it = "Parigi", en = "Paris", fr = "Paris", de = "Paris", nl = "Parijs" }
+
+[[place]]
+id = "lyon"
+area = "S"
+names = { it = "Lione", en = "Lyon", fr = "Lyon", de = "Lyon", nl = "Lyon" }
+
+[[place]]
+id = "nice"
+area = "S"
+names = { it = "Nizza", en = "Nice", fr = "Nice", de = "Nizza", nl = "Nice" }
+
+[[place]]
+id = "marseille"
+area = "S"
+names = { it = "Marsiglia", en = "Marseille", fr = "Marseille", de = "Marseille", nl = "Marseille" }
+
+[[place]]
+id = "toulouse"
+area = "S"
+names = { it = "Tolosa", en = "Toulouse", fr = "Toulouse", de = "Toulouse", nl = "Toulouse" }
+
+[[place]]
+id = "bordeaux"
+area = "S"
+names = { it = "Bordeaux", en = "Bordeaux", fr = "Bordeaux", de = "Bordeaux", nl = "Bordeaux" }
+
+[[place]]
+id = "berlin"
+area = "S"
+names = { it = "Berlino", en = "Berlin", fr = "Berlin", de = "Berlin", nl = "Berlijn" }
+
+[[place]]
+id = "frankfurt"
+area = "S"
+names = { it = "Francoforte", en = "Frankfurt", fr = "Francfort", de = "Frankfurt", nl = "Frankfurt" }
+
+[[place]]
+id = "munich"
+area = "S"
+names = { it = "Monaco di Baviera", en = "Munich", fr = "Munich", de = "München", nl = "München" }
+
+[[place]]
+id = "hamburg"
+area = "S"
+names = { it = "Amburgo", en = "Hamburg", fr = "Hambourg", de = "Hamburg", nl = "Hamburg" }
+
+[[place]]
+id = "dusseldorf"
+area = "S"
+names = { it = "Düsseldorf", en = "Düsseldorf", fr = "Düsseldorf", de = "Düsseldorf", nl = "Düsseldorf" }
+
+[[place]]
+id = "cologne"
+area = "S"
+names = { it = "Colonia", en = "Cologne", fr = "Cologne", de = "Köln", nl = "Keulen" }
+
+[[place]]
+id = "stuttgart"
+area = "S"
+names = { it = "Stoccarda", en = "Stuttgart", fr = "Stuttgart", de = "Stuttgart", nl = "Stuttgart" }
+
+[[place]]
+id = "brussels"
+area = "S"
+names = { it = "Bruxelles", en = "Brussels", fr = "Bruxelles", de = "Brüssel", nl = "Brussel" }
+
+[[place]]
+id = "amsterdam"
+area = "S"
+names = { it = "Amsterdam", en = "Amsterdam", fr = "Amsterdam", de = "Amsterdam", nl = "Amsterdam" }
+
+[[place]]
+id = "luxembourg"
+area = "S"
+names = { it = "Lussemburgo", en = "Luxembourg", fr = "Luxembourg", de = "Luxemburg", nl = "Luxemburg" }
+
+[[place]]
+id = "madrid"
+area = "S"
+names = { it = "Madrid", en = "Madrid", fr = "Madrid", de = "Madrid", nl = "Madrid" }
+
+[[place]]
+id = "barcelona"
+area = "S"
+names = { it = "Barcellona", en = "Barcelona", fr = "Barcelone", de = "Barcelona", nl = "Barcelona" }
+
+[[place]]
+id = "palma"
+area = "S"
+names = { it = "Palma di Maiorca", en = "Palma de Mallorca", fr = "Palma de Majorque", de = "Palma de Mallorca", nl = "Palma de Mallorca" }
+
+[[place]]
+id = "malaga"
+area = "S"
+names = { it = "Malaga", en = "Málaga", fr = "Malaga", de = "Málaga", nl = "Málaga" }
+
+[[place]]
+id = "valencia"
+area = "S"
+names = { it = "Valencia", en = "Valencia", fr = "Valence", de = "Valencia", nl = "Valencia" }
+
+[[place]]
+id = "lisbon"
+area = "S"
+names = { it = "Lisbona", en = "Lisbon", fr = "Lisbonne", de = "Lissabon", nl = "Lissabon" }
+
+[[place]]
+id = "porto"
+area = "S"
+names = { it = "Porto", en = "Porto", fr = "Porto", de = "Porto", nl = "Porto" }
+
+[[place]]
+id = "vienna"
+area = "S"
+names = { it = "Vienna", en = "Vienna", fr = "Vienne", de = "Wien", nl = "Wenen" }
+
+[[place]]
+id = "zurich"
+area = "S"
+names = { it = "Zurigo", en = "Zurich", fr = "Zurich", de = "Zürich", nl = "Zürich" }
+
+[[place]]
+id = "geneva"
+area = "S"
+names = { it = "Ginevra", en = "Geneva", fr = "Genève", de = "Genf", nl = "Genève" }
+
+[[place]]
+id = "prague"
+area = "S"
+names = { it = "Praga", en = "Prague", fr = "Prague", de = "Prag", nl = "Praag" }
+
+[[place]]
+id = "warsaw"
+area = "S"
+names = { it = "Varsavia", en = "Warsaw", fr = "Varsovie", de = "Warschau", nl = "Warschau" }
+
+[[place]]
+id = "budapest"
+area = "S"
+names = { it = "Budapest", en = "Budapest", fr = "Budapest", de = "Budapest", nl = "Budapest" }
+
+[[place]]
+id = "krakow"
+area = "S"
+names = { it = "Cracovia", en = "Kraków", fr = "Cracovie", de = "Krakau", nl = "Krakau" }
+
+[[place]]
+id = "copenhagen"
+area = "S"
+names = { it = "Copenaghen", en = "Copenhagen", fr = "Copenhague", de = "Kopenhagen", nl = "Kopenhagen" }
+
+[[place]]
+id = "stockholm"
+area = "S"
+names = { it = "Stoccolma", en = "Stockholm", fr = "Stockholm", de = "Stockholm", nl = "Stockholm" }
+
+[[place]]
+id = "oslo"
+area = "S"
+names = { it = "Oslo", en = "Oslo", fr = "Oslo", de = "Oslo", nl = "Oslo" }
+
+[[place]]
+id = "helsinki"
+area = "S"
+names = { it = "Helsinki", en = "Helsinki", fr = "Helsinki", de = "Helsinki", nl = "Helsinki" }
+
+[[place]]
+id = "athens"
+area = "S"
+names = { it = "Atene", en = "Athens", fr = "Athènes", de = "Athen", nl = "Athene" }
+
+[[place]]
+id = "bucharest"
+area = "S"
+names = { it = "Bucarest", en = "Bucharest", fr = "Bucarest", de = "Bukarest", nl = "Boekarest" }
+
+[[place]]
+id = "sofia"
+area = "S"
+names = { it = "Sofia", en = "Sofia", fr = "Sofia", de = "Sofia", nl = "Sofia" }
+
+[[place]]
+id = "malta"
+area = "S"
+names = { it = "Malta", en = "Malta", fr = "Malte", de = "Malta", nl = "Malta" }
+
+[[place]]
+id = "tenerife"
+area = "S"
+names = { it = "Tenerife", en = "Tenerife", fr = "Tenerife", de = "Tenerife", nl = "Tenerife" }
+
+[[place]]
+id = "ibiza"
+area = "S"
+names = { it = "Ibiza", en = "Ibiza", fr = "Ibiza", de = "Ibiza", nl = "Ibiza" }
+
+[[place]]
+id = "heraklion"
+area = "S"
+names = { it = "Heraklion", en = "Heraklion", fr = "Héraklion", de = "Heraklion", nl = "Heraklion" }
+
+[[place]]
+id = "split"
+area = "S"
+names = { it = "Spalato", en = "Split", fr = "Split", de = "Split", nl = "Split" }
+
+[[place]]
+id = "london"
+area = "N"
+names = { it = "Londra", en = "London", fr = "Londres", de = "London", nl = "Londen" }
+
+[[place]]
+id = "manchester"
+area = "N"
+names = { it = "Manchester", en = "Manchester", fr = "Manchester", de = "Manchester", nl = "Manchester" }
+
+[[place]]
+id = "dublin"
+area = "N"
+names = { it = "Dublino", en = "Dublin", fr = "Dublin", de = "Dublin", nl = "Dublin" }
+
+[[place]]
+id = "edinburgh"
+area = "N"
+names = { it = "Edimburgo", en = "Edinburgh", fr = "Édimbourg", de = "Edinburgh", nl = "Edinburgh" }
+
+[[place]]
+id = "istanbul"
+area = "N"
+names = { it = "Istanbul", en = "Istanbul", fr = "Istanbul", de = "Istanbul", nl = "Istanbul" }
+
+[[place]]
+id = "tirana"
+area = "N"
+names = { it = "Tirana", en = "Tirana", fr = "Tirana", de = "Tirana", nl = "Tirana" }
+
+[[place]]
+id = "tel-aviv"
+area = "N"
+names = { it = "Tel Aviv", en = "Tel Aviv", fr = "Tel Aviv", de = "Tel Aviv", nl = "Tel Aviv" }
+
+[[place]]
+id = "cairo"
+area = "N"
+names = { it = "Il Cairo", en = "Cairo", fr = "Le Caire", de = "Kairo", nl = "Caïro" }
+
+[[place]]
+id = "tunis"
+area = "N"
+names = { it = "Tunisi", en = "Tunis", fr = "Tunis", de = "Tunis", nl = "Tunis" }
+
+[[place]]
+id = "casablanca"
+area = "N"
+names = { it = "Casablanca", en = "Casablanca", fr = "Casablanca", de = "Casablanca", nl = "Casablanca" }
+
+[[place]]
+id = "marrakech"
+area = "N"
+names = { it = "Marrakech", en = "Marrakesh", fr = "Marrakech", de = "Marrakesch", nl = "Marrakesh" }
+
+[[place]]
+id = "algiers"
+area = "N"
+names = { it = "Algeri", en = "Algiers", fr = "Alger", de = "Algier", nl = "Algiers" }
+
+[[place]]
+id = "belgrade"
+area = "N"
+names = { it = "Belgrado", en = "Belgrade", fr = "Belgrade", de = "Belgrad", nl = "Belgrado" }
+
+[[place]]
+id = "larnaca"
+area = "N"
+names = { it = "Larnaca", en = "Larnaca", fr = "Larnaca", de = "Larnaca", nl = "Larnaca" }
+
+[[place]]
+id = "antalya"
+area = "N"
+names = { it = "Antalya", en = "Antalya", fr = "Antalya", de = "Antalya", nl = "Antalya" }
+
+[[place]]
+id = "hurghada"
+area = "N"
+names = { it = "Hurghada", en = "Hurghada", fr = "Hurghada", de = "Hurghada", nl = "Hurghada" }
+
+[[place]]
+id = "sharm"
+area = "N"
+names = { it = "Sharm el-Sheikh", en = "Sharm el-Sheikh", fr = "Sharm el-Sheikh", de = "Sharm el-Sheikh", nl = "Sharm el-Sheikh" }
+
+[[place]]
+id = "dakar"
+area = "N"
+names = { it = "Dakar", en = "Dakar", fr = "Dakar", de = "Dakar", nl = "Dakar" }
+
+[[place]]
+id = "new-york"
+area = "N"
+long = true
+names = { it = "New York", en = "New York", fr = "New York", de = "New York", nl = "New York" }
+
+[[place]]
+id = "chicago"
+area = "N"
+long = true
+names = { it = "Chicago", en = "Chicago", fr = "Chicago", de = "Chicago", nl = "Chicago" }
+
+[[place]]
+id = "toronto"
+area = "N"
+long = true
+names = { it = "Toronto", en = "Toronto", fr = "Toronto", de = "Toronto", nl = "Toronto" }
+
+[[place]]
+id = "montreal"
+area = "N"
+long = true
+names = { it = "Montréal", en = "Montreal", fr = "Montréal", de = "Montreal", nl = "Montreal" }
+
+[[place]]
+id = "washington"
+area = "N"
+long = true
+names = { it = "Washington", en = "Washington", fr = "Washington", de = "Washington", nl = "Washington" }
+
+[[place]]
+id = "atlanta"
+area = "N"
+long = true
+names = { it = "Atlanta", en = "Atlanta", fr = "Atlanta", de = "Atlanta", nl = "Atlanta" }
+
+[[place]]
+id = "miami"
+area = "N"
+long = true
+names = { it = "Miami", en = "Miami", fr = "Miami", de = "Miami", nl = "Miami" }
+
+[[place]]
+id = "los-angeles"
+area = "N"
+long = true
+names = { it = "Los Angeles", en = "Los Angeles", fr = "Los Angeles", de = "Los Angeles", nl = "Los Angeles" }
+
+[[place]]
+id = "dubai"
+area = "N"
+long = true
+names = { it = "Dubai", en = "Dubai", fr = "Dubaï", de = "Dubai", nl = "Dubai" }
+
+[[place]]
+id = "doha"
+area = "N"
+long = true
+names = { it = "Doha", en = "Doha", fr = "Doha", de = "Doha", nl = "Doha" }
+
+[[place]]
+id = "tokyo"
+area = "N"
+long = true
+names = { it = "Tokyo", en = "Tokyo", fr = "Tokyo", de = "Tokio", nl = "Tokio" }
+
+[[place]]
+id = "beijing"
+area = "N"
+long = true
+names = { it = "Pechino", en = "Beijing", fr = "Pékin", de = "Peking", nl = "Peking" }
+
+[[place]]
+id = "shanghai"
+area = "N"
+long = true
+names = { it = "Shanghai", en = "Shanghai", fr = "Shanghai", de = "Shanghai", nl = "Shanghai" }
+
+[[place]]
+id = "singapore"
+area = "N"
+long = true
+names = { it = "Singapore", en = "Singapore", fr = "Singapour", de = "Singapur", nl = "Singapore" }
+
+[[place]]
+id = "delhi"
+area = "N"
+long = true
+names = { it = "Delhi", en = "Delhi", fr = "Delhi", de = "Delhi", nl = "Delhi" }
+
+[[place]]
+id = "bangkok"
+area = "N"
+long = true
+names = { it = "Bangkok", en = "Bangkok", fr = "Bangkok", de = "Bangkok", nl = "Bangkok" }
+
+[[place]]
+id = "hong-kong"
+area = "N"
+long = true
+names = { it = "Hong Kong", en = "Hong Kong", fr = "Hong Kong", de = "Hong Kong", nl = "Hong Kong" }
+
+[[place]]
+id = "seoul"
+area = "N"
+long = true
+names = { it = "Seul", en = "Seoul", fr = "Séoul", de = "Seoul", nl = "Seoel" }
+
+[[place]]
+id = "sao-paulo"
+area = "N"
+long = true
+names = { it = "San Paolo", en = "São Paulo", fr = "São Paulo", de = "São Paulo", nl = "São Paulo" }
+
+[[place]]
+id = "buenos-aires"
+area = "N"
+long = true
+names = { it = "Buenos Aires", en = "Buenos Aires", fr = "Buenos Aires", de = "Buenos Aires", nl = "Buenos Aires" }
+
+[[place]]
+id = "johannesburg"
+area = "N"
+long = true
+names = { it = "Johannesburg", en = "Johannesburg", fr = "Johannesburg", de = "Johannesburg", nl = "Johannesburg" }
+
+[[place]]
+id = "addis-ababa"
+area = "N"
+long = true
+names = { it = "Addis Abeba", en = "Addis Ababa", fr = "Addis-Abeba", de = "Addis Abeba", nl = "Addis Abeba" }
+
+[[place]]
+id = "nairobi"
+area = "N"
+long = true
+names = { it = "Nairobi", en = "Nairobi", fr = "Nairobi", de = "Nairobi", nl = "Nairobi" }
+
+[[place]]
+id = "kinshasa"
+area = "N"
+long = true
+names = { it = "Kinshasa", en = "Kinshasa", fr = "Kinshasa", de = "Kinshasa", nl = "Kinshasa" }
+
+[[place]]
+id = "lagos"
+area = "N"
+long = true
+names = { it = "Lagos", en = "Lagos", fr = "Lagos", de = "Lagos", nl = "Lagos" }
+
+[[place]]
+id = "abu-dhabi"
+area = "N"
+long = true
+names = { it = "Abu Dhabi", en = "Abu Dhabi", fr = "Abu Dhabi", de = "Abu Dhabi", nl = "Abu Dhabi" }
+
+[[place]]
+id = "riyadh"
+area = "N"
+long = true
+names = { it = "Riad", en = "Riyadh", fr = "Riyad", de = "Riad", nl = "Riyad" }
+
+[[place]]
+id = "mumbai"
+area = "N"
+long = true
+names = { it = "Mumbai", en = "Mumbai", fr = "Mumbai", de = "Mumbai", nl = "Mumbai" }
+
+[[place]]
+id = "mexico-city"
+area = "N"
+long = true
+names = { it = "Città del Messico", en = "Mexico City", fr = "Mexico", de = "Mexiko-Stadt", nl = "Mexico-Stad" }
+
+[[place]]
+id = "boston"
+area = "N"
+long = true
+names = { it = "Boston", en = "Boston", fr = "Boston", de = "Boston", nl = "Boston" }

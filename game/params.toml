@@ -1,0 +1,39 @@
+# Control Tower's numbers, used as $name in game.toml, the profiles and the scripts. The simulator
+# (node vendor/opentower/tools/simulate.mjs game --set name=value) overrides them.
+
+# The movement model.
+final = 14000            # metres of final approach after an arrival is released from the stack
+protect = 50             # seconds: no runway entry once an arrival is this close to the threshold
+go_around = 420          # seconds from a go-around back into the stack
+dep_base = 60            # seconds between two departures on a runway (the radar minimum)
+arr_base = 3             # nautical miles between two arrivals (the radar minimum)
+tailwind = 7             # knots of tailwind a take-off or a landing accepts
+hot = 1500               # seconds a de-icing holds (the holdover time)
+deice_min = 480          # seconds to de-ice a narrowbody (more for widebodies)
+lvp_gap = 1.4            # arrival spacing factor in low visibility
+lvp_speed = 0.65         # taxi speed factor in low visibility
+go_around_chance = 0.004 # chance an arrival goes around anyway (unstable approach)
+mixed_gap = 150          # seconds between arrivals the bot leaves on a mixed runway with departures waiting
+
+# Scoring.
+per_minute = 1           # points lost per minute an aircraft waits on the ground for the controller
+stack = 1.5              # per minute an arrival holds in the stack (fuel)
+gate = 0.4               # per minute a departure waits at its stand, ready (no fuel, but late)
+emissions = 0.15         # per minute engines run on the ground
+punctual = 3             # a flight off (or on) block within 15 minutes of its time
+conn_kept = 10           # a hub connection kept
+conn_missed = -15        # a connection missed
+contact = 2              # an arrival parked at a contact stand (passengers walk)
+go_around_pts = -20      # a go-around the controller caused
+infringe = -60           # a separation infringement
+serious = -300           # a serious one (and the shift ends)
+slot = -25               # a departure that missed its slot (CTOT)
+deice = -15              # a de-icing that ran out before take-off
+emergency = 40           # an emergency landed within twenty minutes
+
+# Disturbances.
+fog_minutes = 40         # how long the fog lasts
+closure_minutes = 25     # how long a taxiway is closed for works
+inspection_minutes = 12  # a runway closed for an inspection
+bird_minutes = 10        # a runway closed after a bird strike
+slot_share = 0.45        # share of departures given a slot on a slot day

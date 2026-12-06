@@ -1,0 +1,548 @@
+# Control Tower: the texts in English.
+
+[ui]
+subtitle = "The control tower of a real airport, taken from OpenStreetMap: stands, pushbacks, taxiing, take-offs and landings, separation, wind, fog and snow."
+continue = "Resume the shift"
+career = "Career"
+sandbox = "Free airport"
+achievements = "Achievements"
+how = "How to play"
+credits = "Credits"
+fine = "Airports from OpenStreetMap (© OpenStreetMap contributors, ODbL). This is a game: not for real air traffic control. Fictional airlines; no affiliation with any airport, airline or air navigation service provider."
+back = "◂ Back"
+bundled = "Ready airports"
+import = "Import from OpenStreetMap"
+import_note = "Search an airport by its ICAO or IATA code (e.g. EGLL, LHR) or by name, or tap the map. The field comes from OpenStreetMap with a single Overpass API query: the data is volunteers' mapping and its quality varies. Where holding points are missing the game puts them where they belong."
+search = "Search"
+search_ph = "ICAO, IATA or name (e.g. EGLL, Lisbon)"
+map_hint = "Drag to move, tap to zoom in; close enough, a tap looks for airports around."
+seed = "Seed"
+start = "Take over"
+score = "Score"
+autopilot = "Autopilot"
+positions = "Your positions:"
+tab_dep = "Departures"
+tab_arr = "Arrivals"
+tab_rwy = "Runways"
+tab_log = "Log"
+again = "Again"
+download_save = "Download the save"
+close = "Close"
+ach_unlocked = "Achievement unlocked"
+keys_hint = "Keys: space pause, 1-4 speed, M view, A autopilot, V announcements, R radio, Enter the next clearance, D departures, L arrivals, F fit, + − zoom, arrows move, Esc deselect."
+announcer = "Terminal announcements"
+radio = "Radio (subtitles)"
+unlock_need = "Opens with {stars} stars at {prev}."
+stack = "STACK"
+no_flights = "No flights"
+view_airport = "Airport"
+view_panel = "Panel"
+view_split = "Both"
+wind = "Wind"
+announcer_on = "Announcements on"
+announcer_off = "Announcements off"
+radio_on = "Radio on"
+radio_off = "Radio off"
+menu = "Menu"
+resume = "Resume"
+end_now = "End the shift now"
+quit = "Quit (the shift is saved)"
+
+[pos]
+all = "All"
+ground = "Ground"
+tower = "Tower"
+approach = "Approach"
+all_note = "All positions: stands, pushbacks and taxiing (ground), line-ups, take-offs, landings and crossings (tower), releases to final (approach)."
+ground_note = "Ground only: stands, pushbacks and taxiing. Tower and approach are your automatic colleague's."
+tower_note = "Tower only: line-ups, take-offs, landings, crossings, the runways' direction. The rest is your automatic colleague's."
+approach_note = "Approach only: releases from the stack to final, spaced. The rest is your automatic colleague's."
+
+[rank]
+allievo = "Trainee controller"
+controllore = "Controller"
+controllore-esperto = "Senior controller"
+capo-sala = "Watch supervisor"
+direttore = "Tower manager"
+
+[level]
+bari = "One runway, a low-cost base, the wind turning."
+bologna = "Marconi: the morning peak and the valley fog."
+linate = "Milan's city airport: few stands, business jets, an emergency."
+brussels = "Three runways, one crossing the others; Schengen at Pier A, the rest at Pier B; wind, snow."
+berlin = "Two parallel runways, arrivals and departures apart; slots."
+malpensa = "Low-cost, long-haul and cargo; the fog of the heath."
+fiumicino = "The Italian hub: waves, connections, an emergency."
+frankfurt = "Four runways and the banks of a great hub."
+paris-cdg = "Four runways in two pairs, the waves, the storm."
+
+[day.bari-mattina]
+name = "Bari, the first shift"
+brief = "A May morning at Bari, one runway, 07/25, and a westerly wind: take-offs and landings on 25. It is your first shift: take all the positions, or leave the ones you do not want to your automatic colleague.\n\nDepartures ask for pushback from their stands: give it, and the aircraft comes out tail first onto the taxilane and taxies to the holding point. There you line it up and clear it for take-off when the runway is free and no arrival is close. Arrivals wait in the holding stack: release them to final, spaced, clear them to land, and once off the runway send them to their stands."
+
+[day.bari-vento]
+name = "Bari, the wind turns"
+brief = "It starts with a westerly and runway 25. Then the wind drops and after twenty minutes the tramontana comes in from the east: anyone landing or taking off on 25 will have it behind them.\n\nWhen it happens, empty the runway, wait until no one is on final, and turn it round to 07 (Runways tab). Departures waiting at 25's holding points will have to taxi to the other end."
+
+[day.bologna-punta]
+name = "Bologna, the morning peak"
+brief = "Half past six at Marconi: the first wave of departures, mostly low-cost to the south and to Europe, and the first arrivals. One runway, 12/30, 30 in use.\n\nThe departures are many and all at once: do not push more than the taxiway can hold, and leave room for a take-off between two arrivals."
+
+[day.bologna-nebbia]
+name = "Bologna, the fog"
+brief = "November, the fog of the Po valley. Low-visibility procedures: wider spacing on final, slow taxiing, and taxiway T closed. The fog lifts after forty minutes or so.\n\nRunway 12 in use, the wind almost calm."
+
+[day.linate-sera]
+name = "Linate, the evening"
+brief = "Milan's city airport at six in the evening: the shuttles to Rome and the capitals, the business jets, and no more than eighteen movements an hour. One runway, 35.\n\nStands are few: give every arrival its stand before it lands, and leave no one taxiing without knowing where to."
+
+[day.linate-chiusura]
+name = "Linate, works and an emergency"
+brief = "A morning with works: after ten minutes a taxiway closes for a while. After a quarter of an hour an arrival declares an emergency and asks for priority: release it to final at once, make room, and when it lands it stops on the runway with the fire service round it for a few minutes."
+
+[day.bruxelles-onda]
+name = "Brussels, the morning wave"
+brief = "Zaventem at dawn: the home carrier sends out its first wave to Europe and Africa. Three runways: land on 25L, take off from 25R; 01/19 crosses the other two and is not in use today (but you cross it).\n\nPier A is Schengen, Pier B is not: its contact stands serve their own area only."
+
+[day.bruxelles-vento]
+name = "Brussels, gusts and a runway change"
+brief = "A strong, gusty westerly, then the wind turns round from the east: the runways in use must be turned (25L and 25R become 07R and 07L). The gusts send a few more arrivals around.\n\nWhen the wind turns, stop releasing, empty the finals and turn the runways from the Runways tab; then send the departures to the other end."
+
+[day.bruxelles-neve]
+name = "Brussels, the snow"
+brief = "January, snowing. Every departure must be de-iced at its stand before pushback (few rigs, a few minutes each), and the treatment lasts twenty-five minutes: whoever does not take off in time must go back for another.\n\nLanding on 07L, taking off from 07R."
+
+[day.berlino-mattina]
+name = "Berlin, the morning"
+brief = "BER at six, the night ban just over: two parallel runways, land on 24R and take off from 24L, a low-cost base and flights all over Europe. The piers' contact stands were inferred from the gates (OpenStreetMap does not map them)."
+
+[day.berlino-slot]
+name = "Berlin, slots"
+brief = "Europe's network is congested: many departures have a slot (CTOT), a take-off time within a window from five minutes before to ten after. Earlier they may not go; later the slot is lost.\n\nKeep the aircraft at their gates as long as needed, not on the taxiways."
+
+[day.malpensa-mattina]
+name = "Malpensa, the morning"
+brief = "Malpensa at seven: a low-cost base at Terminal 2, long-haul at Terminal 1, cargo. Two parallel runways: land on 35L, take off from 35R. Halfway through, an inspection closes the departure runway for a few minutes."
+
+[day.malpensa-nebbia]
+name = "Malpensa, the fog"
+brief = "December: the fog of the heath. Low-visibility procedures for the first forty minutes: wider spacing on final, slow taxiing."
+
+[day.fiumicino-onda]
+name = "Fiumicino, the wave"
+brief = "The flag carrier's hub at half past six: the morning wave arrives from all over Italy and Europe, and an hour later it leaves again. Three runways: land on 16L and 16R, take off from 25.\n\nMany passengers change planes: a departure may wait a few minutes for those arriving late."
+
+[day.fiumicino-emergenza]
+name = "Fiumicino, the emergency"
+brief = "A sunny morning with a southerly. A quarter of an hour in, an arrival asks for priority; ten minutes later a bird strike closes the departure runway for a check."
+
+[day.francoforte-onda]
+name = "Frankfurt, the morning bank"
+brief = "The great German hub at six, the end of the night ban: the night's long-haul flights land all together and an hour later the bank of European flights leaves. Four runways: land on 25R and 25L, take off from 25C and from 18 West (take-offs only, southwards).\n\nThe traffic here is heavy: you may hold one position and leave the others to your colleague."
+
+[day.francoforte-neve]
+name = "Frankfurt, the snow"
+brief = "February, snow: de-icing at the gate (six rigs), twenty-five minutes of holdover. Taxi slowly."
+
+[day.parigi-onda]
+name = "Paris, the waves"
+brief = "Charles de Gaulle at seven: the home carrier's hub in full wave. Four runways in two pairs: the outer ones (26R and 27L) for arrivals, the inner ones (26L and 27R) for departures."
+
+[day.parigi-temporale]
+name = "Paris, the storm"
+brief = "An August afternoon with a storm coming: gusts, the wind turning round from the east after twenty minutes, and a taxiway closed for works. Turn the runways when you must: the outer ones stay for arrivals."
+
+[sandbox]
+brief = "An hour of traffic generated for this airport from its runways and stands, with fictional airlines. The wind is westerly: turn the runways from the Runways tab if you must."
+
+[brief]
+runways = "Runways: {list}"
+wind = "Wind {dir}° {kt} knots"
+stands = "{n} stands, {contact} contact"
+quality = "OpenStreetMap data: grade {grade}; {holds} holding points, {osm} mapped"
+stars = "Stars: {a}, {b}, {c} points"
+data = "Airport from OpenStreetMap (data of {date}). Flights generated by the game, not real schedules; fictional airlines."
+
+[use]
+arr = "arrivals"
+dep = "departures"
+mixed = "mixed"
+off = "closed"
+
+[flag]
+fog = "Fog: low-visibility procedures"
+wind_shift = "The wind turns"
+gusts = "Gusts"
+snow = "Snow: de-icing"
+closure = "A taxiway closes for works"
+inspection = "A runway inspection"
+birdstrike = "A bird strike"
+emergency = "An arrival in an emergency"
+slots = "Slots (CTOTs) on departures"
+tutorial = "The first shift"
+
+[state]
+parked = "at stand"
+ready = "ready for pushback"
+push = "pushing back"
+pushed = "pushed back"
+taxi = "taxiing"
+holding = "at the holding point"
+lineup = "lining up"
+lined = "lined up"
+roll = "taking off"
+airborne = "airborne"
+stack = "holding"
+final = "on final"
+landing = "landing"
+vacating = "vacating"
+vacated = "off the runway"
+taxi-in = "taxiing in"
+goaround = "going around"
+circuit = "in the circuit"
+stopped = "stopped on the runway"
+static = "parked"
+planned = "inbound"
+
+[st]
+inbound = "due in {min}′"
+boarding = "boarding, ready in {min}′"
+deicing = "de-icing"
+parked = "at stand"
+held_gate = "held at the gate"
+ready = "requests pushback"
+push_wait = "waiting for the tug"
+push = "pushing back"
+hold_short = "holding short of {rwy}: cross?"
+waiting = "stopped, waiting for the way"
+final_cleared = "{rwy} cleared, {s}″"
+final = "final {rwy}, {s}″, not cleared"
+stack = "holding for {min}′"
+holding = "holding point {twy}, {rwy}"
+
+[bay.dep]
+ready = "At the gate, ready"
+taxi = "Taxi and holding point"
+runway = "Runway"
+stand = "Boarding"
+
+[bay.arr]
+stack = "Holding"
+final = "Final and runway"
+ground = "On the ground"
+inbound = "Inbound"
+
+[act]
+deice = "De-ice"
+push = "Pushback"
+release_hold = "Release"
+hold_gate = "Hold at gate"
+taxi_to = "Taxi to {to}"
+stop = "Stop"
+takeoff = "Take off"
+lineup = "Line up"
+release = "Release {rwy} ({gap}/{need}″)"
+land = "Land {rwy}"
+goaround = "Go around"
+taxi_stand = "Taxi to {stand}"
+cross = "Cross {rwy}"
+
+[toast]
+refused = "Negative: {why}"
+done = "{cs}: {what}"
+taxi = "{cs} taxies to {to}"
+stand = "{cs}: stand {stand}"
+stand_info = "Stand {ref}: code {code}, {kind}, {area}; taken by {by}"
+hold_info = "Holding point {twy}, runway {rwy}"
+via = "{cs} via {twy}"
+rwy_dir = "Runway in use {des}"
+
+[stand]
+contact = "contact"
+remote = "remote (bus)"
+
+[area]
+S = "Schengen"
+N = "non-Schengen"
+any = "either area"
+
+[card]
+cat = "{name} · wake {wake} · code {code}"
+dep = "to {place} at {time}"
+arr = "from {place} at {time}"
+emergency = "EMERGENCY"
+stand = "stand {stand}"
+to_stand = "to {stand}"
+conn = "Connections from: {list}"
+deiced = "De-iced: {min}′ left"
+not_deiced = "Needs de-icing"
+stands = "Free stands that fit (▣ contact), or tap a stand:"
+
+[cat]
+TP9 = "light twin, 9 seats"
+BJ = "business jet, 12 seats"
+TP70 = "turboprop, 70 seats"
+RJ100 = "regional jet, 100 seats"
+NB150 = "narrowbody, 150 seats"
+NB180 = "narrowbody, 180 seats"
+NB220 = "narrowbody, 220 seats"
+WB250 = "widebody, 250 seats"
+WB300 = "widebody, 300 seats"
+WB350 = "widebody, 350 seats"
+VL500 = "very large, 500 seats"
+FR747 = "widebody freighter"
+
+[rw]
+closed = "closed ({why})"
+busy = "occupied"
+free = "free"
+wind = "headwind {head} kt, crosswind {cross} kt"
+finals = "{n} on final, the first in {s}″"
+note = "One direction or the other (it can turn only with no one on it or on final), and its use: arrivals, departures, mixed or closed."
+
+[why]
+ended = "the shift is over"
+no-aircraft = "no such aircraft"
+not-on-final = "not on final"
+not-taxiing = "not taxiing"
+not-at-stand = "not at a stand"
+busy = "already under way"
+no-rig = "no de-icing rig free"
+no-runway = "no such runway"
+arrivals-on-final = "arrivals on final"
+runway-occupied = "the runway is occupied"
+unknown-command = "unknown command"
+not-an-arrival = "not an arrival"
+parked = "already parked"
+no-stand = "no such stand"
+stand-too-small = "the stand is too small"
+wrong-area = "the stand is in the other area (Schengen or not)"
+stand-reserved = "the stand is given to another"
+not-a-departure = "not a departure"
+deicing = "being de-iced"
+not-ready = "still boarding"
+no-pushback = "no way to push back"
+blocked = "the way is blocked by {by}"
+closed = "the taxiway is closed"
+route-conflict = "{by}'s route goes there"
+push-first = "push back first"
+cannot-taxi = "cannot taxi now"
+cleared-lineup = "already cleared onto the runway"
+stand-occupied = "the stand is occupied"
+no-such-place = "no such place"
+no-destination = "where to?"
+route-blocked = "no free route for now (others in the way, or head on)"
+no-route = "no route"
+no-position = "unknown position"
+not-holding = "not at the holding point"
+runway-not-for-departures = "the runway is not in use for departures"
+no-entry = "no way onto the runway from here"
+runway-too-short = "not enough runway from here"
+arrival-close = "{by} is too close on final"
+runway-changed = "the runway changed"
+tailwind = "too much tailwind"
+slot-early = "too early for its slot"
+needs-deicing = "needs de-icing"
+runway-closed = "the runway is closed"
+crossing-runway-occupied = "the crossing runway is occupied"
+not-holding-short = "not holding short of a runway"
+not-in-stack = "not in the stack"
+no-arrival-runway = "no runway for arrivals"
+runway-not-for-arrivals = "the runway is not in use for arrivals"
+no-clearance = "it had no landing clearance"
+occupied = "runway occupied"
+unstable = "unstable approach"
+atc = "on the tower's order"
+inspection = "inspection"
+bird = "bird strike"
+works = "works"
+
+[cmd]
+stand = "stand"
+push = "pushback"
+taxi = "taxi"
+lineup = "line-up"
+takeoff = "take-off"
+cross = "crossing"
+land = "landing"
+release = "release"
+goaround = "go-around"
+hold = "hold"
+deice = "de-icing"
+wait = "gate hold"
+rwydir = "runway change"
+rwyuse = "runway use"
+auto = "autopilot"
+positions = "positions"
+
+[hint]
+start = "Tap a strip or an aircraft; the button on a strip gives the next clearance."
+arr = "Tap a stand to give it (or send it there), a taxiway to go that way."
+dep = "Tap a holding point to send it there, a taxiway to go that way."
+
+[end]
+score = "{score} points"
+safety = "Shift stopped: a serious loss of separation."
+movements = "Movements"
+on_time = "On time"
+wait = "Wait on the ground per flight"
+stack = "Holding in the air"
+go_arounds = "Go-arounds (yours)"
+infringements = "Separations lost"
+contact = "Arrivals at contact stands"
+promoted = "Promoted: {rank}, at {airport}!"
+col_flight = "Flight"
+col_place = "From / to"
+col_late = "Late"
+col_wait = "Waited"
+
+[part]
+delay = "Waits on the ground"
+holding = "Holding in the air"
+gate = "Waits at the gate"
+emissions = "Engines on the ground"
+punctual = "Punctuality"
+contact = "Contact stands"
+goAround = "Go-arounds"
+infringe = "Separations lost"
+serious = "Serious loss"
+slot = "Slots missed"
+deice = "De-icing expired"
+emergency = "Emergency handled"
+clean = "A clean shift"
+connection = "Connections"
+connectionMissed = "Connections missed"
+
+[sb]
+facts = "{rw} runways, {st} stands ({c} contact), {h} holding points"
+imported = "imported"
+asking = "Asking OpenStreetMap…"
+busy = "The Overpass API is busy, trying again…"
+error = "Error: {err}"
+found = "{n} airports"
+none = "No airport found."
+importing = "Importing {name}: a moment (big airports are heavy)…"
+imported_ok = "{name}: grade {grade}, {st} stands, {h} holding points."
+import_failed = "Could not import {name}: {err}"
+
+[how]
+text = "You are the airport's controller: delivery and ground, tower and a simplified approach in one person (or only one of these positions, with your automatic colleague on the others).\n\nThe flight strips on the right are your bay: departures in blue, arrivals in buff, in their bays. The button on a strip gives the next clearance; a tap on the strip (or the aircraft) opens its card with all the others.\n\nDepartures: when boarding is over they ask for pushback. Give it: the tug pushes them out tail first and the game sets the taxi route to the holding point of the runway in use (tap another holding point to choose it, or a taxiway to go that way). At the holding point: line up, or take off straight away. The runway must be free and no arrival within a minute of the threshold. Between two take-offs keep the wake: two minutes behind a heavy (H), three behind a super (J). If you do not, it is a loss of separation.\n\nArrivals: they wait in the holding stack (the STACK column on the panel). Release them to final, spaced: the button says the gap in seconds they will have at the threshold and the gap they need (three miles, more behind heavier aircraft). Clear them to land: without a clearance, or with the runway occupied ten seconds before the threshold, they go around. They leave the runway by the first exit they can; give them a stand (contact, the right size, in their Schengen area or not) and send them there.\n\nRunways are crossed only with a clearance (the red stop bars at the holding points). The wind may turn: from the Runways tab you turn a runway round when it is empty. In fog the spacing grows and taxiing is slow; in snow departures are de-iced at the gate.\n\nPoints: lost for every minute of waiting on the ground, in the air and at the gate, for the go-arounds you cause, for losses of separation; earned with punctuality and contact stands. A serious loss of separation ends the shift."
+
+[credits]
+text = "Control Tower: a game by Marco Montanari, on the OpenTower engine (GPL-3.0-or-later).\n\nAirports: © OpenStreetMap contributors, ODbL 1.0. The airport bundles are a derived database under the ODbL (DATA.md).\n\nFlights: generated by the game from public descriptions of each airport (yearly traffic, airlines, destinations, waves, night bans: DATA.md). They are not real schedules. The airlines are fictional, in original liveries; the cities' names are real.\n\nMaps: Natural Earth (public domain). Typeface: Barlow Condensed (SIL OFL 1.1). The announcement chime and voice: from Binario XVI and Dirigente Movimento, by the same author. Achievements: openachievements (MIT).\n\nThis is a game: not for real air traffic control. No affiliation with any airport, airline, ENAV, skeyes, DFS, DSNA or any other air navigation service provider."
+
+[ach.PRIMO_TURNO]
+title = "First shift"
+desc = "Finish a shift with no serious loss of separation."
+
+[ach.TRE_STELLE]
+title = "Three stars"
+desc = "Three stars in a shift."
+
+[ach.PROMOSSO]
+title = "Promoted"
+desc = "Earn the transfer to the second airport."
+
+[ach.NEBBIA]
+title = "In the fog"
+desc = "Two stars on a foggy day."
+
+[ach.VENTO]
+title = "Runway change"
+desc = "Two stars on a day the wind turns."
+
+[ach.NEVE]
+title = "In the snow"
+desc = "One star on a snowy day."
+
+[ach.EMERGENZA]
+title = "Priority"
+desc = "Land an emergency within twenty minutes."
+
+[ach.NESSUNA_RIATTACCATA]
+title = "No go-arounds"
+desc = "At least twelve arrivals and no go-around of your making."
+
+[ach.SEPARAZIONI]
+title = "Separation"
+desc = "At least thirty movements without losing separation."
+
+[ach.TUTTO_A_MANO]
+title = "All by hand"
+desc = "A shift of at least fifteen flights with all positions, no autopilot."
+
+[ach.SLOT]
+title = "On the slot"
+desc = "A slot day without missing one."
+
+[ach.HUB]
+title = "Great hub"
+desc = "One star at Frankfurt or Paris."
+
+[ach.CAPO_SALA]
+title = "Watch supervisor"
+desc = "One star at Fiumicino."
+
+[ach.SANDBOX]
+title = "Cartographer"
+desc = "Import an airport from OpenStreetMap."
+
+[log]
+ready = "{cs} ready for pushback from {stand}"
+push = "{cs} pushing back"
+pushed = "{cs} off the stand"
+taxi = "{cs} taxies to {to}"
+holding = "{cs} at holding point {at}, runway {rwy}"
+lineup = "{cs} lines up on {rwy}"
+cleared-takeoff = "{cs} cleared for take-off, {rwy}"
+takeoff = "{cs} takes off from {rwy}"
+released = "{cs} released to final {rwy}"
+cleared-land = "{cs} cleared to land, {rwy}"
+landed = "{cs} landed on {rwy}"
+vacated = "{cs} off the runway"
+on-block = "{cs} on stand {stand}"
+go-around = "{cs} goes around on {rwy}: {why}"
+cross = "{cs} crosses {rwy}"
+crossed = "{cs} has crossed"
+refused = "{cs}: {cmd} refused, {why}"
+"infringement.wake" = "Separation lost (wake): {b} rolled {gap}″ after {a}, {need} needed"
+"infringement.spacing" = "Separation lost on final: {b} {gap}″ behind {a}, {need} needed"
+slot-missed = "{cs} missed its slot"
+deicing = "{cs} de-icing"
+deiced = "{cs} de-iced"
+runway-direction = "Runway in use: {des}"
+runway-use = "Runway {rwy}: {use}"
+runway-closed = "Runway {rwy} closed {mins}′: {why}"
+runway-open = "Runway {rwy} open again"
+taxiway-closed = "Taxiway {ref} closed for {mins}′"
+reopened = "Taxiway {ref} open again"
+emergency = "{cs} declares an emergency!"
+emergency-landed = "{cs} landed after {mins}′"
+emergency-stopped = "{cs} stopped on the runway: the fire service is on its way"
+wind = "Wind {dir}° {kt} knots"
+lvp-on = "Low visibility: procedures in force"
+lvp-off = "Visibility good: procedures lifted"
+delays = "Arrivals {n}′ late"
+slots = "{n} departures with slots"
+no-stand = "{cs}: no stand"
+
+[log.msg]
+fog = "Fog: low-visibility procedures."
+fog-lifts = "The fog lifts."
+wind-shift = "The wind is turning: check the runways!"
+gusts = "Gusts: more go-arounds."
+snow = "Snow: departures need de-icing."
+works = "Works: a taxiway closes."
+inspection = "Runway inspection."
+birdstrike = "Bird strike: the runway is closed for a check."
+emergency = "An emergency inbound: give it priority!"
+slots = "Slots on departures: keep to the CTOTs."
+first-landing = "The first arrival is down: send it to its stand."
+first-takeoff = "The first take-off! Mind the wake between take-offs."
+
+[announce]
+boarding = "{airline} flight {number} to {place}, departing at {time}, is now boarding at gate {gate}."
+boarding_bus = "{airline} flight {number} to {place}, departing at {time}, is now boarding. Passengers are kindly requested to proceed to the gate shown on the screens."
+final_call = "Final call for {airline} flight {number} to {place}. Passengers are requested to proceed immediately to the gate."
+delay = "We regret to announce that {airline} flight {number} to {place} will be delayed by about {minutes} minutes."
+landed = "{airline} flight {number} from {place} has landed."

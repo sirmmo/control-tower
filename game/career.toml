@@ -1,0 +1,299 @@
+# The career: from Bari's one runway to the great hubs. Each level is an airport and its shifts
+# (days); a level opens when the one before has earned enough stars. Days set the hours, the wind,
+# the runways in use (direction and use: arr, dep, mixed or off), the traffic (density: a share of
+# the airport's busy-day profile) and flags the scripts read (disturbances.sbx): fog, a wind shift,
+# snow, a closure, an emergency, a bird strike, slots, gusts. Star thresholds come from the
+# simulator: three stars a little better than the controller bot (its mean over runs,
+# tools/simulate.mjs), two a little worse, one for a shift that went wrong but ended safely.
+
+[[level]]
+id = "bari"
+rank = "allievo"
+airport = "bari"
+days = ["bari-mattina", "bari-vento"]
+unlock = 0
+
+[[level]]
+id = "bologna"
+rank = "controllore"
+airport = "bologna"
+days = ["bologna-punta", "bologna-nebbia"]
+unlock = 3
+
+[[level]]
+id = "linate"
+rank = "controllore"
+airport = "linate"
+days = ["linate-sera", "linate-chiusura"]
+unlock = 3
+
+[[level]]
+id = "brussels"
+rank = "controllore"
+airport = "brussels"
+days = ["bruxelles-onda", "bruxelles-vento", "bruxelles-neve"]
+unlock = 3
+
+[[level]]
+id = "berlin"
+rank = "controllore-esperto"
+airport = "berlin"
+days = ["berlino-mattina", "berlino-slot"]
+unlock = 4
+
+[[level]]
+id = "malpensa"
+rank = "controllore-esperto"
+airport = "malpensa"
+days = ["malpensa-mattina", "malpensa-nebbia"]
+unlock = 3
+
+[[level]]
+id = "fiumicino"
+rank = "capo-sala"
+airport = "fiumicino"
+days = ["fiumicino-onda", "fiumicino-emergenza"]
+unlock = 3
+
+[[level]]
+id = "frankfurt"
+rank = "capo-sala"
+airport = "frankfurt"
+days = ["francoforte-onda", "francoforte-neve"]
+unlock = 3
+
+[[level]]
+id = "paris-cdg"
+rank = "direttore"
+airport = "paris-cdg"
+days = ["parigi-onda", "parigi-temporale"]
+unlock = 3
+
+[[day]]
+id = "bari-mattina"
+airport = "bari"
+start = "07:00"
+hours = 1
+density = 0.8
+wind = [250, 8]
+runways = { "07/25" = { dir = "25", use = "mixed" } }
+flags = { tutorial = 1 }
+date = "20260512"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "bari-vento"
+airport = "bari"
+start = "11:00"
+hours = 1
+density = 0.9
+wind = [250, 10]
+runways = { "07/25" = { dir = "25", use = "mixed" } }
+flags = { wind_shift = 1 }
+date = "20260318"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "bologna-punta"
+airport = "bologna"
+start = "06:30"
+hours = 1
+density = 1.0
+wind = [300, 6]
+runways = { "12/30" = { dir = "30", use = "mixed" } }
+flags = { }
+date = "20260618"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "bologna-nebbia"
+airport = "bologna"
+start = "07:00"
+hours = 1
+density = 0.85
+wind = [120, 3]
+runways = { "12/30" = { dir = "12", use = "mixed" } }
+flags = { fog = 1 }
+date = "20261117"
+lvp_closed = ["T"]
+stars = [-60, 0, 40]
+
+[[day]]
+id = "linate-sera"
+airport = "linate"
+start = "18:00"
+hours = 1
+density = 1.0
+wind = [350, 8]
+runways = { "17/35" = { dir = "35", use = "mixed" } }
+flags = { }
+date = "20260924"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "linate-chiusura"
+airport = "linate"
+start = "08:00"
+hours = 1
+density = 0.9
+wind = [350, 6]
+runways = { "17/35" = { dir = "35", use = "mixed" } }
+flags = { closure = 1, emergency = 1 }
+date = "20260423"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "bruxelles-onda"
+airport = "brussels"
+start = "06:15"
+hours = 1
+density = 0.7
+wind = [240, 10]
+runways = { "07R/25L" = { dir = "25L", use = "arr" }, "07L/25R" = { dir = "25R", use = "dep" }, "01/19" = { dir = "19", use = "off" } }
+flags = { }
+date = "20260602"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "bruxelles-vento"
+airport = "brussels"
+start = "09:00"
+hours = 1
+density = 0.65
+wind = [240, 9]
+runways = { "07R/25L" = { dir = "25L", use = "arr" }, "07L/25R" = { dir = "25R", use = "dep" }, "01/19" = { dir = "19", use = "off" } }
+flags = { wind_shift = 1, gusts = 1 }
+date = "20260310"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "bruxelles-neve"
+airport = "brussels"
+start = "07:00"
+hours = 1
+density = 0.55
+wind = [60, 8]
+runways = { "07L/25R" = { dir = "07L", use = "arr" }, "07R/25L" = { dir = "07R", use = "dep" }, "01/19" = { dir = "19", use = "off" } }
+flags = { snow = 1 }
+date = "20260120"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "berlino-mattina"
+airport = "berlin"
+start = "06:00"
+hours = 1
+density = 0.7
+wind = [250, 9]
+runways = { "06L/24R" = { dir = "24R", use = "arr" }, "06R/24L" = { dir = "24L", use = "dep" } }
+flags = { }
+date = "20260709"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "berlino-slot"
+airport = "berlin"
+start = "08:30"
+hours = 1
+density = 0.7
+wind = [250, 7]
+runways = { "06L/24R" = { dir = "24R", use = "arr" }, "06R/24L" = { dir = "24L", use = "dep" } }
+flags = { slots = 1 }
+date = "20260729"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "malpensa-mattina"
+airport = "malpensa"
+start = "07:00"
+hours = 1
+density = 0.75
+wind = [340, 7]
+runways = { "17R/35L" = { dir = "35L", use = "arr" }, "17L/35R" = { dir = "35R", use = "dep" } }
+flags = { inspection = 1 }
+date = "20260505"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "malpensa-nebbia"
+airport = "malpensa"
+start = "06:30"
+hours = 1
+density = 0.65
+wind = [350, 3]
+runways = { "17R/35L" = { dir = "35L", use = "arr" }, "17L/35R" = { dir = "35R", use = "dep" } }
+flags = { fog = 1 }
+date = "20261203"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "fiumicino-onda"
+airport = "fiumicino"
+start = "06:30"
+hours = 1
+density = 0.6
+wind = [180, 9]
+runways = { "16L/34R" = { dir = "16L", use = "arr" }, "16R/34L" = { dir = "16R", use = "arr" }, "07/25" = { dir = "25", use = "dep" } }
+flags = { }
+date = "20260826"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "fiumicino-emergenza"
+airport = "fiumicino"
+start = "11:00"
+hours = 1
+density = 0.55
+wind = [170, 11]
+runways = { "16L/34R" = { dir = "16L", use = "arr" }, "16R/34L" = { dir = "16R", use = "arr" }, "07/25" = { dir = "25", use = "dep" } }
+flags = { emergency = 1, birdstrike = 1 }
+date = "20260415"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "francoforte-onda"
+airport = "frankfurt"
+start = "06:00"
+hours = 1
+density = 0.42
+wind = [240, 10]
+runways = { "07L/25R" = { dir = "25R", use = "arr" }, "07R/25L" = { dir = "25L", use = "arr" }, "07C/25C" = { dir = "25C", use = "dep" }, "18/36" = { dir = "18", use = "dep" } }
+flags = { }
+date = "20261008"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "francoforte-neve"
+airport = "frankfurt"
+start = "09:00"
+hours = 1
+density = 0.38
+wind = [250, 8]
+runways = { "07L/25R" = { dir = "25R", use = "arr" }, "07R/25L" = { dir = "25L", use = "arr" }, "07C/25C" = { dir = "25C", use = "dep" }, "18/36" = { dir = "18", use = "dep" } }
+flags = { snow = 1 }
+date = "20260210"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "parigi-onda"
+airport = "paris-cdg"
+start = "07:00"
+hours = 1
+density = 0.42
+wind = [250, 10]
+runways = { "08L/26R" = { dir = "26R", use = "arr" }, "08R/26L" = { dir = "26L", use = "dep" }, "09R/27L" = { dir = "27L", use = "arr" }, "09L/27R" = { dir = "27R", use = "dep" } }
+flags = { }
+date = "20260611"
+stars = [-60, 0, 40]
+
+[[day]]
+id = "parigi-temporale"
+airport = "paris-cdg"
+start = "17:00"
+hours = 1
+density = 0.4
+wind = [260, 14]
+runways = { "08L/26R" = { dir = "26R", use = "arr" }, "08R/26L" = { dir = "26L", use = "dep" }, "09R/27L" = { dir = "27L", use = "arr" }, "09L/27R" = { dir = "27R", use = "dep" } }
+flags = { wind_shift = 1, gusts = 1, closure = 1 }
+date = "20260820"
+stars = [-60, 0, 40]

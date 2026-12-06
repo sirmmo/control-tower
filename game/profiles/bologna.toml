@@ -1,0 +1,213 @@
+# bologna: a busy day of traffic, generated (DATA.md). Bologna Guglielmo Marconi: about 10 million passengers and 75,000 movements a year (2023); one runway, 12/30.
+# arr, dep: movements per hour (local time), the day's figures before a day's density.
+arr = [1.08, 0.36, 0.18, 0.18, 0.27, 0.72, 3.15, 6.3, 8.1, 8.1, 7.2, 7.2, 7.2, 7.2, 6.75, 7.2, 7.65, 7.65, 7.65, 8.1, 7.65, 6.75, 5.4, 2.7]
+dep = [0.45, 0.18, 0.18, 0.18, 0.45, 3.15, 9.0, 8.55, 7.65, 6.75, 6.75, 6.75, 7.2, 7.2, 6.75, 6.75, 7.2, 7.65, 7.2, 6.75, 5.85, 4.5, 2.7, 1.08]
+fill = 0.25
+rigs = 2
+
+[[airline]]
+code = "VVQ"
+w = 38
+fleet = { NB180 = 6, NB220 = 3 }
+
+[[airline]]
+code = "PRQ"
+w = 15
+fleet = { NB180 = 7, NB220 = 2 }
+
+[[airline]]
+code = "LBZ"
+w = 10
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "RDQ"
+w = 6
+fleet = { TP70 = 5, RJ100 = 2 }
+
+[[airline]]
+code = "NBZ"
+w = 6
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "LLQ"
+w = 5
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "GBQ"
+w = 4
+fleet = { NB180 = 4, NB220 = 3 }
+
+[[airline]]
+code = "CIQ"
+w = 4
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 2 }
+
+[[airline]]
+code = "AUQ"
+w = 3
+fleet = { WB350 = 3, VL500 = 1 }
+
+[[airline]]
+code = "IBQ"
+w = 3
+fleet = { NB180 = 4 }
+
+[[airline]]
+code = "TQJ"
+w = 2
+fleet = { BJ = 3, TP9 = 1 }
+
+[[airline]]
+code = "LXQ"
+w = 2
+fleet = { NB150 = 2, NB180 = 3 }
+
+[[place]]
+id = "catania"
+w = 6
+
+[[place]]
+id = "palermo"
+w = 5
+
+[[place]]
+id = "bari"
+w = 3
+
+[[place]]
+id = "brindisi"
+w = 3
+
+[[place]]
+id = "cagliari"
+w = 3
+
+[[place]]
+id = "lamezia"
+w = 2
+
+[[place]]
+id = "casablanca"
+w = 2
+
+[[place]]
+id = "cairo"
+w = 1
+
+[[place]]
+id = "tunis"
+w = 1
+
+[[place]]
+id = "valencia"
+w = 2
+
+[[place]]
+id = "malaga"
+w = 2
+
+[[place]]
+id = "palma"
+w = 1
+
+[[place]]
+id = "paris"
+w = 4
+
+[[place]]
+id = "frankfurt"
+w = 3
+
+[[place]]
+id = "munich"
+w = 3
+
+[[place]]
+id = "amsterdam"
+w = 3
+
+[[place]]
+id = "brussels"
+w = 2
+
+[[place]]
+id = "barcelona"
+w = 3
+
+[[place]]
+id = "madrid"
+w = 2
+
+[[place]]
+id = "london"
+w = 4
+
+[[place]]
+id = "dublin"
+w = 1
+
+[[place]]
+id = "vienna"
+w = 2
+
+[[place]]
+id = "zurich"
+w = 1
+
+[[place]]
+id = "prague"
+w = 2
+
+[[place]]
+id = "warsaw"
+w = 2
+
+[[place]]
+id = "bucharest"
+w = 2
+
+[[place]]
+id = "budapest"
+w = 1
+
+[[place]]
+id = "athens"
+w = 2
+
+[[place]]
+id = "lisbon"
+w = 1
+
+[[place]]
+id = "copenhagen"
+w = 1
+
+[[place]]
+id = "stockholm"
+w = 1
+
+[[place]]
+id = "istanbul"
+w = 2
+
+[[place]]
+id = "tirana"
+w = 2
+
+[[place]]
+id = "abu-dhabi"
+w = 1
+airlines = ["AUQ"]
+
+[[place]]
+id = "doha"
+w = 1
+airlines = ["AUQ"]
+
+[[place]]
+id = "dubai"
+w = 1
+airlines = ["AUQ"]

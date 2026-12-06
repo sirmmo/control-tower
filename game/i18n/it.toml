@@ -1,0 +1,548 @@
+# Control Tower: i testi in italiano (la lingua del gioco).
+
+[ui]
+subtitle = "La torre di controllo di un aeroporto vero, preso da OpenStreetMap: piazzole, pushback, rullaggi, decolli e atterraggi, separazioni, vento, nebbia e neve."
+continue = "Riprendi il turno"
+career = "Carriera"
+sandbox = "Aeroporto libero"
+achievements = "Traguardi"
+how = "Come si gioca"
+credits = "Crediti"
+fine = "Aeroporti da OpenStreetMap (© OpenStreetMap contributors, ODbL). È un gioco: non serve per il controllo del traffico aereo vero. Compagnie aeree di fantasia; nessun legame con aeroporti, compagnie o enti di controllo."
+back = "◂ Indietro"
+bundled = "Aeroporti pronti"
+import = "Importa da OpenStreetMap"
+import_note = "Cerca un aeroporto per codice ICAO o IATA (es. LIRN, NAP) o per nome, o tocca la mappa. Il campo arriva da OpenStreetMap con una sola richiesta all'Overpass API: i dati sono dei volontari che mappano e la qualità varia. Dove mancano i punti attesa il gioco li mette dove servono."
+search = "Cerca"
+search_ph = "ICAO, IATA o nome (es. LIRN, Torino)"
+map_hint = "Trascina per spostarti, tocca per avvicinarti; vicino abbastanza, un tocco cerca gli aeroporti attorno."
+seed = "Seme"
+start = "Prendi servizio"
+score = "Punti"
+autopilot = "Automatico"
+positions = "Le tue posizioni:"
+tab_dep = "Partenze"
+tab_arr = "Arrivi"
+tab_rwy = "Piste"
+tab_log = "Registro"
+again = "Di nuovo"
+download_save = "Scarica il salvataggio"
+close = "Chiudi"
+ach_unlocked = "Traguardo sbloccato"
+keys_hint = "Tasti: spazio pausa, 1-4 velocità, M vista, A automatico, V annunci, R radio, Invio la prossima autorizzazione, D partenze, L arrivi, F inquadra, + − zoom, frecce per spostarsi, Esc deseleziona."
+announcer = "Annunci del terminal"
+radio = "Radio (sottotitoli)"
+unlock_need = "Si apre con {stars} stelle a {prev}."
+stack = "ATTESA"
+no_flights = "Nessun volo"
+view_airport = "Aeroporto"
+view_panel = "Pannello"
+view_split = "Entrambi"
+wind = "Vento"
+announcer_on = "Annunci accesi"
+announcer_off = "Annunci spenti"
+radio_on = "Radio accesa"
+radio_off = "Radio spenta"
+menu = "Menu"
+resume = "Riprendi"
+end_now = "Chiudi il turno ora"
+quit = "Esci (il turno resta salvato)"
+
+[pos]
+all = "Tutte"
+ground = "Terra"
+tower = "Torre"
+approach = "Avvicinamento"
+all_note = "Tutte le posizioni: piazzole, pushback e rullaggi (terra), allineamenti, decolli, atterraggi e attraversamenti (torre), rilasci in finale (avvicinamento)."
+ground_note = "Solo terra: piazzole, pushback e rullaggi. Torre e avvicinamento le fa il collega automatico."
+tower_note = "Solo torre: allineamenti, decolli, atterraggi, attraversamenti, il verso delle piste. Il resto lo fa il collega automatico."
+approach_note = "Solo avvicinamento: rilasci dall'attesa in finale, distanziati. Il resto lo fa il collega automatico."
+
+[rank]
+allievo = "Allievo controllore"
+controllore = "Controllore"
+controllore-esperto = "Controllore esperto"
+capo-sala = "Capo sala"
+direttore = "Direttore di torre"
+
+[level]
+bari = "Una pista, una low cost di base, il vento che gira."
+bologna = "Il Marconi: la punta del mattino e la nebbia della pianura."
+linate = "Il city airport di Milano: piazzole contate, aerei d'affari, un'emergenza."
+brussels = "Tre piste, una che incrocia le altre; Schengen al Pier A, il resto al Pier B; il vento, la neve."
+berlin = "Due piste parallele, arrivi e partenze separati; gli slot."
+malpensa = "Low cost, lungo raggio e cargo; la nebbia della brughiera."
+fiumicino = "L'hub italiano: ondate, coincidenze, un'emergenza."
+frankfurt = "Quattro piste e le banche di un grande hub."
+paris-cdg = "Quattro piste in due coppie, le onde, il temporale."
+
+[day.bari-mattina]
+name = "Bari, il primo turno"
+brief = "Una mattina di maggio a Bari, una pista sola, la 07/25, e il vento da ponente: si decolla e si atterra sulla 25. È il tuo primo turno: prendi tutte le posizioni, o lascia al collega automatico quelle che non vuoi.\n\nI voli in partenza chiedono il pushback dalla loro piazzola: concedilo, e l'aereo esce di coda sul taxilane e rulla fino al punto attesa. Lì lo allinei e lo fai decollare quando la pista è libera e nessun arrivo è vicino. Gli arrivi aspettano in circuito d'attesa: li rilasci in finale distanziati, li autorizzi ad atterrare, e dopo l'uscita dalla pista li mandi alla loro piazzola."
+
+[day.bari-vento]
+name = "Bari, il vento gira"
+brief = "Si comincia con il vento da ovest e la pista 25. Ma il libeccio cala e dopo venti minuti arriva la tramontana, da est: chi atterra o decolla sulla 25 avrà il vento in coda.\n\nQuando succede, svuota la pista, aspetta che nessuno sia in finale e girala sulla 07 (scheda Piste). Chi era al punto attesa della 25 dovrà rullare all'altra testata."
+
+[day.bologna-punta]
+name = "Bologna, la punta del mattino"
+brief = "Le sei e mezza al Marconi: la prima ondata di partenze, quasi tutte low cost verso il sud e l'Europa, e gli arrivi che cominciano. Una pista, la 12/30, in uso la 30.\n\nLe partenze sono tante e tutte insieme: non spingerne fuori più di quante ne possano stare sul raccordo, e lascia tra un arrivo e l'altro lo spazio per un decollo."
+
+[day.bologna-nebbia]
+name = "Bologna, la nebbia"
+brief = "Novembre, la nebbia della pianura. Procedure di bassa visibilità: separazioni più larghe in finale, si rulla piano, e il raccordo T è chiuso. La nebbia si alza dopo una quarantina di minuti.\n\nPista in uso la 12, vento quasi calmo."
+
+[day.linate-sera]
+name = "Linate, la sera"
+brief = "Il city airport di Milano alle sei di sera: le navette per Roma e per le capitali, gli aerei d'affari, e non più di diciotto movimenti l'ora. Una pista, la 35.\n\nLe piazzole sono poche: dai a ogni arrivo la sua prima che atterri, e non lasciare nessuno a rullare senza sapere dove va."
+
+[day.linate-chiusura]
+name = "Linate, lavori e un'emergenza"
+brief = "Una mattina con i lavori: dopo dieci minuti un raccordo chiude per un po'. E dopo un quarto d'ora un arrivo dichiara emergenza e chiede la precedenza: rilascialo subito in finale, falli posto, e quando atterra si ferma in pista con i vigili del fuoco attorno, per qualche minuto."
+
+[day.bruxelles-onda]
+name = "Bruxelles, l'ondata del mattino"
+brief = "Zaventem all'alba: la compagnia di casa fa partire la sua prima ondata verso l'Europa e l'Africa. Tre piste: si atterra sulla 25L, si decolla dalla 25R; la 01/19 incrocia le altre due e oggi non si usa (ma la si attraversa).\n\nIl Pier A è Schengen, il Pier B no: le piazzole a contatto valgono solo per la loro area."
+
+[day.bruxelles-vento]
+name = "Bruxelles, raffiche e cambio pista"
+brief = "Vento forte e a raffiche da ovest, poi gira da est: le piste in uso vanno girate (25L e 25R diventano 07R e 07L). Le raffiche fanno riattaccare qualche arrivo in più.\n\nQuando il vento gira, chiudi i rilasci, svuota le finali e gira le piste dalla scheda Piste; poi riporta le partenze all'altra testata."
+
+[day.bruxelles-neve]
+name = "Bruxelles, la neve"
+brief = "Gennaio, nevica. Ogni partenza va sghiacciata alla piazzola prima del pushback (pochi mezzi, qualche minuto ciascuno) e il trattamento dura venticinque minuti: chi non decolla in tempo deve tornare a farlo.\n\nSi atterra sulla 07L e si decolla dalla 07R."
+
+[day.berlino-mattina]
+name = "Berlino, il mattino"
+brief = "Il BER alle sei, appena finito il divieto notturno: due piste parallele, si atterra sulla 24R e si decolla dalla 24L, la base di una low cost e voli per tutta Europa. Le piazzole a contatto dei moli sono state dedotte dai gate (OpenStreetMap non le ha)."
+
+[day.berlino-slot]
+name = "Berlino, gli slot"
+brief = "La rete europea è congestionata: molte partenze hanno uno slot (CTOT), un orario di decollo dentro una finestra da cinque minuti prima a dieci dopo. Prima non si decolla; dopo si perde lo slot.\n\nTieni gli aerei al gate finché serve, non sul raccordo."
+
+[day.malpensa-mattina]
+name = "Malpensa, il mattino"
+brief = "Malpensa alle sette: una base low cost al Terminal 2, i lungo raggio al Terminal 1, i cargo. Due piste parallele: si atterra sulla 35L, si decolla dalla 35R. A metà turno un'ispezione chiude per qualche minuto la pista delle partenze."
+
+[day.malpensa-nebbia]
+name = "Malpensa, la nebbia"
+brief = "Dicembre: la nebbia della brughiera. Procedure di bassa visibilità per i primi quaranta minuti: finali più distanziate, rullaggi lenti."
+
+[day.fiumicino-onda]
+name = "Fiumicino, l'ondata"
+brief = "L'hub della compagnia di bandiera alle sei e mezza: arriva l'ondata del mattino da tutta Italia e dall'Europa, e un'ora dopo riparte. Tre piste: si atterra sulla 16L e sulla 16R, si decolla dalla 25.\n\nMolti passeggeri cambiano aereo: una partenza può aspettare qualche minuto chi arriva in ritardo."
+
+[day.fiumicino-emergenza]
+name = "Fiumicino, l'emergenza"
+brief = "Mattinata di sole e vento da sud. Un quarto d'ora dopo l'inizio un arrivo chiede una priorità; dieci minuti dopo un impatto con volatili chiude la pista delle partenze per un controllo."
+
+[day.francoforte-onda]
+name = "Francoforte, la banca del mattino"
+brief = "Il grande hub tedesco alle sei, la fine del divieto notturno: i lungo raggio della notte atterrano tutti insieme e un'ora dopo parte la banca dei voli europei. Quattro piste: si atterra sulla 25R e sulla 25L, si decolla dalla 25C e dalla 18 Ovest (solo decolli, verso sud).\n\nQui il traffico è tanto: puoi tenere una posizione sola e lasciare le altre al collega."
+
+[day.francoforte-neve]
+name = "Francoforte, la neve"
+brief = "Febbraio, neve: sghiacciamento al gate (sei mezzi), venticinque minuti di tenuta. Si rulla piano."
+
+[day.parigi-onda]
+name = "Parigi, le onde"
+brief = "Charles de Gaulle alle sette: l'hub della compagnia di casa in piena onda. Quattro piste in due coppie: le esterne (26R e 27L) per gli arrivi, le interne (26L e 27R) per le partenze."
+
+[day.parigi-temporale]
+name = "Parigi, il temporale"
+brief = "Un pomeriggio d'agosto con un temporale in arrivo: raffiche, il vento che gira da est dopo venti minuti, e un raccordo chiuso per lavori. Gira le piste quando serve: le esterne restano per gli arrivi."
+
+[sandbox]
+brief = "Un'ora di traffico generata per questo aeroporto dalle sue piste e piazzole, con compagnie di fantasia. Il vento viene da ovest: cambia le piste dalla scheda Piste se serve."
+
+[brief]
+runways = "Piste: {list}"
+wind = "Vento {dir}° {kt} nodi"
+stands = "{n} piazzole, {contact} a contatto"
+quality = "Dati OpenStreetMap: voto {grade}; {holds} punti attesa, {osm} mappati"
+stars = "Stelle: {a}, {b}, {c} punti"
+data = "Aeroporto da OpenStreetMap (dati del {date}). Voli generati dal gioco, non orari veri; compagnie di fantasia."
+
+[use]
+arr = "arrivi"
+dep = "partenze"
+mixed = "misto"
+off = "chiusa"
+
+[flag]
+fog = "Nebbia: procedure di bassa visibilità"
+wind_shift = "Il vento gira"
+gusts = "Raffiche"
+snow = "Neve: sghiacciamento"
+closure = "Un raccordo chiude per lavori"
+inspection = "Ispezione della pista"
+birdstrike = "Impatto con volatili"
+emergency = "Un arrivo in emergenza"
+slots = "Slot (CTOT) sulle partenze"
+tutorial = "Il primo turno"
+
+[state]
+parked = "in piazzola"
+ready = "pronto al pushback"
+push = "pushback"
+pushed = "fuori dalla piazzola"
+taxi = "in rullaggio"
+holding = "al punto attesa"
+lineup = "in allineamento"
+lined = "allineato"
+roll = "in decollo"
+airborne = "in volo"
+stack = "in attesa"
+final = "in finale"
+landing = "in atterraggio"
+vacating = "esce dalla pista"
+vacated = "fuori pista"
+taxi-in = "verso la piazzola"
+goaround = "riattacca"
+circuit = "in circuito"
+stopped = "fermo in pista"
+static = "in sosta"
+planned = "in arrivo"
+
+[st]
+inbound = "in arrivo tra {min}′"
+boarding = "imbarco, pronto tra {min}′"
+deicing = "sghiacciamento"
+parked = "in piazzola"
+held_gate = "trattenuto al gate"
+ready = "chiede il pushback"
+push_wait = "aspetta il trattore"
+push = "pushback"
+hold_short = "fermo prima della {rwy}: attraversamento?"
+waiting = "fermo, aspetta via libera"
+final_cleared = "{rwy} autorizzato, {s}″"
+final = "finale {rwy}, {s}″, da autorizzare"
+stack = "in attesa da {min}′"
+holding = "punto attesa {twy}, {rwy}"
+
+[bay.dep]
+ready = "Al gate, pronti"
+taxi = "Rullaggio e punto attesa"
+runway = "Pista"
+stand = "In imbarco"
+
+[bay.arr]
+stack = "In attesa"
+final = "Finale e pista"
+ground = "A terra"
+inbound = "In arrivo"
+
+[act]
+deice = "Sghiaccia"
+push = "Pushback"
+release_hold = "Libera"
+hold_gate = "Trattieni"
+taxi_to = "Rulla a {to}"
+stop = "Fermati"
+takeoff = "Decolla"
+lineup = "Allinea"
+release = "Rilascia {rwy} ({gap}/{need}″)"
+land = "Atterra {rwy}"
+goaround = "Riattacca"
+taxi_stand = "Rulla a {stand}"
+cross = "Attraversa {rwy}"
+
+[toast]
+refused = "Negativo: {why}"
+done = "{cs}: {what}"
+taxi = "{cs} rulla a {to}"
+stand = "{cs}: piazzola {stand}"
+stand_info = "Piazzola {ref}: codice {code}, {kind}, {area}; occupata da {by}"
+hold_info = "Punto attesa {twy}, pista {rwy}"
+via = "{cs} via {twy}"
+rwy_dir = "Pista in uso {des}"
+
+[stand]
+contact = "a contatto"
+remote = "remota (bus)"
+
+[area]
+S = "Schengen"
+N = "non Schengen"
+any = "per tutti"
+
+[card]
+cat = "{name} · scia {wake} · codice {code}"
+dep = "per {place} alle {time}"
+arr = "da {place} alle {time}"
+emergency = "EMERGENZA"
+stand = "piazzola {stand}"
+to_stand = "verso {stand}"
+conn = "Coincidenze da: {list}"
+deiced = "Sghiacciato: ancora {min}′"
+not_deiced = "Da sghiacciare"
+stands = "Piazzole libere adatte (▣ a contatto), o tocca una piazzola:"
+
+[cat]
+TP9 = "bimotore leggero 9 posti"
+BJ = "jet d'affari 12 posti"
+TP70 = "turboelica 70 posti"
+RJ100 = "jet regionale 100 posti"
+NB150 = "fusoliera stretta 150 posti"
+NB180 = "fusoliera stretta 180 posti"
+NB220 = "fusoliera stretta 220 posti"
+WB250 = "fusoliera larga 250 posti"
+WB300 = "fusoliera larga 300 posti"
+WB350 = "fusoliera larga 350 posti"
+VL500 = "grandissimo 500 posti"
+FR747 = "cargo a fusoliera larga"
+
+[rw]
+closed = "chiusa ({why})"
+busy = "occupata"
+free = "libera"
+wind = "vento contro {head} kt, traverso {cross} kt"
+finals = "{n} in finale, il primo tra {s}″"
+note = "Un verso o l'altro (si può girare solo senza nessuno in pista o in finale), e l'uso: arrivi, partenze, misto o chiusa."
+
+[why]
+ended = "il turno è finito"
+no-aircraft = "nessun aereo"
+not-on-final = "non è in finale"
+not-taxiing = "non sta rullando"
+not-at-stand = "non è in piazzola"
+busy = "già in corso"
+no-rig = "nessun mezzo antighiaccio libero"
+no-runway = "nessuna pista"
+arrivals-on-final = "ci sono arrivi in finale"
+runway-occupied = "la pista è occupata"
+unknown-command = "comando sconosciuto"
+not-an-arrival = "non è un arrivo"
+parked = "è già in piazzola"
+no-stand = "nessuna piazzola"
+stand-too-small = "la piazzola è troppo piccola"
+wrong-area = "la piazzola è nell'altra area (Schengen o no)"
+stand-reserved = "la piazzola è assegnata a un altro"
+not-a-departure = "non è una partenza"
+deicing = "lo stanno sghiacciando"
+not-ready = "sta ancora imbarcando"
+no-pushback = "nessuna via di pushback"
+blocked = "la via è occupata da {by}"
+closed = "il raccordo è chiuso"
+route-conflict = "il percorso di {by} passa di lì"
+push-first = "prima il pushback"
+cannot-taxi = "ora non può rullare"
+cleared-lineup = "è già autorizzato in pista"
+stand-occupied = "la piazzola è occupata"
+no-such-place = "nessun posto così"
+no-destination = "dove?"
+route-blocked = "per ora nessun percorso libero (altri aerei in mezzo o contro mano)"
+no-route = "nessun percorso"
+no-position = "posizione sconosciuta"
+not-holding = "non è al punto attesa"
+runway-not-for-departures = "la pista non è in uso per le partenze"
+no-entry = "nessun ingresso in pista da qui"
+runway-too-short = "pista troppo corta da qui"
+arrival-close = "{by} è troppo vicino in finale"
+runway-changed = "la pista è cambiata"
+tailwind = "troppo vento in coda"
+slot-early = "troppo presto per lo slot"
+needs-deicing = "va sghiacciato"
+runway-closed = "la pista è chiusa"
+crossing-runway-occupied = "la pista che la incrocia è occupata"
+not-holding-short = "non è fermo prima di una pista"
+not-in-stack = "non è in attesa"
+no-arrival-runway = "nessuna pista per gli arrivi"
+runway-not-for-arrivals = "la pista non è in uso per gli arrivi"
+no-clearance = "non era autorizzato all'atterraggio"
+occupied = "pista occupata"
+unstable = "avvicinamento instabile"
+atc = "ordinato dalla torre"
+inspection = "ispezione"
+bird = "impatto con volatili"
+works = "lavori"
+
+[cmd]
+stand = "piazzola"
+push = "pushback"
+taxi = "rullaggio"
+lineup = "allineamento"
+takeoff = "decollo"
+cross = "attraversamento"
+land = "atterraggio"
+release = "rilascio"
+goaround = "riattaccata"
+hold = "fermata"
+deice = "sghiacciamento"
+wait = "attesa al gate"
+rwydir = "cambio pista"
+rwyuse = "uso pista"
+auto = "automatico"
+positions = "posizioni"
+
+[hint]
+start = "Tocca una striscia o un aereo; il pulsante sulla striscia dà la prossima autorizzazione."
+arr = "Tocca una piazzola per assegnarla (o mandarlo lì), un raccordo per passare di lì."
+dep = "Tocca un punto attesa per mandarlo lì, un raccordo per passare di lì."
+
+[end]
+score = "{score} punti"
+safety = "Turno interrotto: una perdita di separazione grave."
+movements = "Movimenti"
+on_time = "Puntuali"
+wait = "Attesa a terra per volo"
+stack = "Attesa in volo"
+go_arounds = "Riattaccate (per causa tua)"
+infringements = "Separazioni perse"
+contact = "Arrivi a contatto"
+promoted = "Promozione: {rank}, a {airport}!"
+col_flight = "Volo"
+col_place = "Da / per"
+col_late = "Ritardo"
+col_wait = "Attesa"
+
+[part]
+delay = "Attese a terra"
+holding = "Attese in volo"
+gate = "Attese al gate"
+emissions = "Motori accesi a terra"
+punctual = "Puntualità"
+contact = "Piazzole a contatto"
+goAround = "Riattaccate"
+infringe = "Separazioni perse"
+serious = "Perdita grave"
+slot = "Slot persi"
+deice = "Sghiacciamenti scaduti"
+emergency = "Emergenza gestita"
+clean = "Turno pulito"
+connection = "Coincidenze"
+connectionMissed = "Coincidenze perse"
+
+[sb]
+facts = "{rw} piste, {st} piazzole ({c} a contatto), {h} punti attesa"
+imported = "importato"
+asking = "Chiedo a OpenStreetMap…"
+busy = "L'Overpass API è occupata, riprovo…"
+error = "Errore: {err}"
+found = "{n} aeroporti"
+none = "Nessun aeroporto trovato."
+importing = "Importo {name}: un momento (gli aeroporti grandi sono pesanti)…"
+imported_ok = "{name}: voto {grade}, {st} piazzole, {h} punti attesa."
+import_failed = "Non riesco a importare {name}: {err}"
+
+[how]
+text = "Sei il controllore dell'aeroporto: consegna e terra, torre e un avvicinamento semplificato in una persona sola (o soltanto una di queste posizioni, con il collega automatico alle altre).\n\nLe strisce di volo a destra sono il tuo banco: le partenze in azzurro, gli arrivi in giallo, ordinate per baia. Il pulsante sulla striscia dà la prossima autorizzazione; toccando la striscia (o l'aereo) si apre la sua scheda con tutte le altre.\n\nPartenze: quando l'imbarco finisce chiedono il pushback. Concedilo: il trattore le spinge fuori di coda e il gioco traccia il rullaggio fino al punto attesa della pista in uso (puoi scegliere un altro punto attesa toccandolo, o un raccordo per passarci). Al punto attesa: allinea, o decolla direttamente. La pista dev'essere libera e nessun arrivo a meno di un minuto dalla soglia. Tra due decolli rispetta la scia: due minuti dietro a un pesante (H), tre dietro a un grandissimo (J). Se non la rispetti è una separazione persa.\n\nArrivi: aspettano in circuito (la colonna ATTESA nel pannello). Rilasciali in finale distanziati: il pulsante dice la distanza in secondi che avranno sulla soglia e quella che serve (tre miglia, di più dietro gli aerei pesanti). Autorizzali ad atterrare: senza autorizzazione, o con la pista occupata dieci secondi prima della soglia, riattaccano. Escono dalla pista dalla prima uscita utile; dagli una piazzola (a contatto, della taglia giusta, nella sua area Schengen o no) e mandali lì.\n\nLe piste si attraversano solo con l'autorizzazione (le barre rosse dei punti attesa). Il vento può girare: dalla scheda Piste giri la pista quando è vuota. Con la nebbia le distanze crescono e si rulla piano; con la neve si sghiaccia al gate.\n\nPunti: si perdono per ogni minuto di attesa a terra, in volo e al gate, per le riattaccate che causi, per le separazioni perse; si guadagnano con la puntualità e le piazzole a contatto. Una perdita di separazione grave chiude il turno."
+
+[credits]
+text = "Control Tower: un gioco di Marco Montanari, sul motore OpenTower (GPL-3.0-or-later).\n\nAeroporti: © OpenStreetMap contributors, ODbL 1.0. I pacchetti degli aeroporti sono una banca dati derivata sotto ODbL (DATA.md).\n\nVoli: generati dal gioco da descrizioni pubbliche di ogni aeroporto (traffico annuo, compagnie, destinazioni, ondate, divieti notturni: DATA.md). Non sono orari veri. Le compagnie sono di fantasia, con livree originali; i nomi delle città sono veri.\n\nMappe: Natural Earth (pubblico dominio). Carattere: Barlow Condensed (SIL OFL 1.1). Campanello e voce degli annunci: da Binario XVI e Dirigente Movimento, dello stesso autore. Traguardi: openachievements (MIT).\n\nÈ un gioco: non va usato per il traffico aereo vero. Nessun legame con aeroporti, compagnie aeree, ENAV, skeyes, DFS, DSNA o altri fornitori di servizi della navigazione aerea."
+
+[ach.PRIMO_TURNO]
+title = "Primo turno"
+desc = "Finisci un turno senza perdite gravi."
+
+[ach.TRE_STELLE]
+title = "Tre stelle"
+desc = "Tre stelle in un turno."
+
+[ach.PROMOSSO]
+title = "Promosso"
+desc = "Guadagna il trasferimento al secondo aeroporto."
+
+[ach.NEBBIA]
+title = "Nella nebbia"
+desc = "Due stelle in un giorno di nebbia."
+
+[ach.VENTO]
+title = "Cambio pista"
+desc = "Due stelle in un giorno in cui il vento gira."
+
+[ach.NEVE]
+title = "Sotto la neve"
+desc = "Una stella in un giorno di neve."
+
+[ach.EMERGENZA]
+title = "Priorità"
+desc = "Fai atterrare un'emergenza entro venti minuti."
+
+[ach.NESSUNA_RIATTACCATA]
+title = "Nessuna riattaccata"
+desc = "Almeno dodici arrivi e nessuna riattaccata per causa tua."
+
+[ach.SEPARAZIONI]
+title = "Separazioni"
+desc = "Almeno trenta movimenti senza perdere una separazione."
+
+[ach.TUTTO_A_MANO]
+title = "Tutto a mano"
+desc = "Un turno di almeno quindici voli con tutte le posizioni, senza automatico."
+
+[ach.SLOT]
+title = "Puntuale sullo slot"
+desc = "Un giorno di slot senza perderne uno."
+
+[ach.HUB]
+title = "Grande hub"
+desc = "Una stella a Francoforte o a Parigi."
+
+[ach.CAPO_SALA]
+title = "Capo sala"
+desc = "Una stella a Fiumicino."
+
+[ach.SANDBOX]
+title = "Cartografo"
+desc = "Importa un aeroporto da OpenStreetMap."
+
+[log]
+ready = "{cs} pronto al pushback dalla {stand}"
+push = "{cs} pushback"
+pushed = "{cs} fuori dalla piazzola"
+taxi = "{cs} rulla a {to}"
+holding = "{cs} al punto attesa {at}, pista {rwy}"
+lineup = "{cs} si allinea sulla {rwy}"
+cleared-takeoff = "{cs} autorizzato al decollo, {rwy}"
+takeoff = "{cs} decolla dalla {rwy}"
+released = "{cs} rilasciato in finale {rwy}"
+cleared-land = "{cs} autorizzato ad atterrare, {rwy}"
+landed = "{cs} atterrato sulla {rwy}"
+vacated = "{cs} fuori pista"
+on-block = "{cs} in piazzola {stand}"
+go-around = "{cs} riattacca sulla {rwy}: {why}"
+cross = "{cs} attraversa la {rwy}"
+crossed = "{cs} ha attraversato"
+refused = "{cs}: {cmd} negato, {why}"
+"infringement.wake" = "Separazione persa (scia): {b} è partito {gap}″ dopo {a}, ne servivano {need}"
+"infringement.spacing" = "Separazione persa in finale: {b} a {gap}″ da {a}, ne servivano {need}"
+slot-missed = "{cs} ha perso lo slot"
+deicing = "{cs} in sghiacciamento"
+deiced = "{cs} sghiacciato"
+runway-direction = "Pista in uso: {des}"
+runway-use = "Pista {rwy}: {use}"
+runway-closed = "Pista {rwy} chiusa {mins}′: {why}"
+runway-open = "Pista {rwy} riaperta"
+taxiway-closed = "Raccordo {ref} chiuso per {mins}′"
+reopened = "Raccordo {ref} riaperto"
+emergency = "{cs} dichiara emergenza!"
+emergency-landed = "{cs} atterrato dopo {mins}′"
+emergency-stopped = "{cs} fermo in pista: arrivano i vigili del fuoco"
+wind = "Vento {dir}° {kt} nodi"
+lvp-on = "Bassa visibilità: procedure in vigore"
+lvp-off = "Visibilità buona: procedure sospese"
+delays = "Arrivi in ritardo di {n}′"
+slots = "{n} partenze con slot"
+no-stand = "{cs}: nessuna piazzola"
+
+[log.msg]
+fog = "Nebbia: procedure di bassa visibilità."
+fog-lifts = "La nebbia si alza."
+wind-shift = "Il vento gira: controlla le piste!"
+gusts = "Raffiche: più riattaccate."
+snow = "Neve: le partenze vanno sghiacciate."
+works = "Lavori: un raccordo chiude."
+inspection = "Ispezione della pista."
+birdstrike = "Impatto con volatili: la pista è chiusa per un controllo."
+emergency = "Emergenza in arrivo: dagli la precedenza!"
+slots = "Slot sulle partenze: rispetta i CTOT."
+first-landing = "Il primo arrivo è a terra: mandalo in piazzola."
+first-takeoff = "Il primo decollo! Ricorda la scia tra un decollo e l'altro."
+
+[announce]
+boarding = "Il volo {airline} {number} per {place}, delle ore {time}, è in imbarco al gate {gate}."
+boarding_bus = "Il volo {airline} {number} per {place}, delle ore {time}, è in imbarco. I passeggeri sono pregati di recarsi all'uscita indicata."
+final_call = "Ultima chiamata per il volo {airline} {number} per {place}. I passeggeri sono pregati di presentarsi immediatamente all'imbarco."
+delay = "Si informano i signori passeggeri che il volo {airline} {number} per {place} partirà con un ritardo di circa {minutes} minuti. Ci scusiamo per il disagio."
+landed = "Il volo {airline} {number} proveniente da {place} è atterrato."

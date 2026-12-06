@@ -1,0 +1,156 @@
+# bari: a busy day of traffic, generated (DATA.md). Bari Karol Wojtyła: about 6.6 million passengers and 50,000 movements a year (2023); one runway, 07/25; a low-cost base.
+# arr, dep: movements per hour (local time), the day's figures before a day's density.
+arr = [0.84, 0.28, 0.14, 0.14, 0.21, 0.56, 2.45, 4.9, 6.3, 6.3, 5.6, 5.6, 5.6, 5.6, 5.25, 5.6, 5.95, 5.95, 5.95, 6.3, 5.95, 5.25, 4.2, 2.1]
+dep = [0.35, 0.14, 0.14, 0.14, 0.35, 2.45, 7.0, 6.65, 5.95, 5.25, 5.25, 5.25, 5.6, 5.6, 5.25, 5.25, 5.6, 5.95, 5.6, 5.25, 4.55, 3.5, 2.1, 0.84]
+fill = 0.25
+rigs = 2
+
+[[airline]]
+code = "VVQ"
+w = 45
+fleet = { NB180 = 6, NB220 = 3 }
+
+[[airline]]
+code = "PRQ"
+w = 15
+fleet = { NB180 = 7, NB220 = 2 }
+
+[[airline]]
+code = "LBZ"
+w = 12
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "RDQ"
+w = 6
+fleet = { TP70 = 5, RJ100 = 2 }
+
+[[airline]]
+code = "GBQ"
+w = 5
+fleet = { NB180 = 4, NB220 = 3 }
+
+[[airline]]
+code = "CIQ"
+w = 5
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 2 }
+
+[[airline]]
+code = "NBZ"
+w = 3
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "LLQ"
+w = 3
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "IBQ"
+w = 3
+fleet = { NB180 = 4 }
+
+[[airline]]
+code = "LXQ"
+w = 3
+fleet = { NB150 = 2, NB180 = 3 }
+
+[[place]]
+id = "milano"
+w = 8
+
+[[place]]
+id = "roma"
+w = 6
+
+[[place]]
+id = "bologna"
+w = 2
+
+[[place]]
+id = "torino"
+w = 3
+
+[[place]]
+id = "venezia"
+w = 2
+
+[[place]]
+id = "london"
+w = 3
+
+[[place]]
+id = "paris"
+w = 3
+
+[[place]]
+id = "frankfurt"
+w = 2
+
+[[place]]
+id = "munich"
+w = 2
+
+[[place]]
+id = "brussels"
+w = 2
+
+[[place]]
+id = "berlin"
+w = 2
+
+[[place]]
+id = "vienna"
+w = 2
+
+[[place]]
+id = "tirana"
+w = 3
+
+[[place]]
+id = "istanbul"
+w = 2
+
+[[place]]
+id = "barcelona"
+w = 2
+
+[[place]]
+id = "budapest"
+w = 2
+
+[[place]]
+id = "krakow"
+w = 2
+
+[[place]]
+id = "warsaw"
+w = 2
+
+[[place]]
+id = "bucharest"
+w = 2
+
+[[place]]
+id = "athens"
+w = 1
+
+[[place]]
+id = "malta"
+w = 1
+
+[[place]]
+id = "copenhagen"
+w = 1
+
+[[place]]
+id = "oslo"
+w = 1
+
+[[place]]
+id = "dublin"
+w = 1
+
+[[place]]
+id = "amsterdam"
+w = 2

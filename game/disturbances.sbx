@@ -1,0 +1,81 @@
+# The disturbances of a day, switched on by the day's flags (career.toml).
+
+# Fog: low-visibility procedures (wider spacing, slower taxiing, some taxiways closed), lifting later.
+event fog
+    at +0
+    if day.fog is 1
+    do lvp on
+    do message fog
+end
+
+event fog-lifts
+    at +$fog_minutes
+    if day.fog is 1
+    do lvp off
+    do message fog-lifts
+end
+
+# The wind turns round: the runways in use get a tailwind and must be turned (arrivals on final
+# for them land, or go around if it is too strong).
+event wind-shift
+    at +20
+    if day.wind_shift is 1
+    do wind turn 180 kt 12
+    do message wind-shift
+end
+
+# Gusts: more go-arounds than usual.
+event gusts
+    at +0
+    if day.gusts is 1
+    do message gusts
+end
+
+# Snow: departures need de-icing at their stands (a few rigs), and it lasts only so long.
+event snow
+    at +0
+    if day.snow is 1
+    do snow on
+    do speed set 0.85
+    do message snow
+end
+
+# Works on a taxiway: closed for a while.
+event works
+    at +10
+    if day.closure is 1
+    do close taxiway random for $closure_minutes
+    do message works
+end
+
+# A runway inspection.
+event inspection
+    at +30
+    if day.inspection is 1
+    do close runway active for $inspection_minutes why inspection
+    do message inspection
+end
+
+# A bird strike reported on take-off: the runway is checked.
+event birdstrike
+    at +25
+    if day.birdstrike is 1
+    do close runway active for $bird_minutes why bird
+    do message birdstrike
+end
+
+# An emergency: an arrival asks for a priority landing.
+event emergency
+    at +15
+    if day.emergency is 1
+    do emergency
+    do message emergency
+end
+
+# Slots: Europe's network manager gives departures take-off times (CTOTs) later than their own.
+event slots
+    at +0
+    if day.slots is 1
+    do slots share $slot_share min 10 max 45
+    do message slots
+end

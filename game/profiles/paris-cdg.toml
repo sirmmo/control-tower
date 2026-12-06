@@ -1,0 +1,454 @@
+# paris-cdg: a busy day of traffic, generated (DATA.md). Paris Charles de Gaulle: about 67 million passengers and 470,000 movements a year (2023); four parallel runways, two pairs (08L/26R, 08R/26L, 09L/27R, 09R/27L); the French network carrier's hub (Air Libellule stands for it), in waves.
+# arr, dep: movements per hour (local time), the day's figures before a day's density.
+arr = [5.28, 1.76, 0.88, 0.88, 1.32, 3.52, 15.4, 30.8, 39.6, 39.6, 35.2, 35.2, 35.2, 35.2, 33.0, 35.2, 37.4, 37.4, 37.4, 39.6, 37.4, 33.0, 26.4, 13.2]
+dep = [2.2, 0.88, 0.88, 0.88, 2.2, 15.4, 44.0, 41.8, 37.4, 33.0, 33.0, 33.0, 35.2, 35.2, 33.0, 33.0, 35.2, 37.4, 35.2, 33.0, 28.6, 22.0, 13.2, 5.28]
+fill = 0.25
+rigs = 6
+hub_conn = { airline = "LLQ", share = 0.5 }
+
+[[airline]]
+code = "LLQ"
+w = 55
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2, WB250 = 1, WB300 = 2, WB350 = 1, VL500 = 0.3 }
+
+[[airline]]
+code = "FNQ"
+w = 6
+fleet = { NB180 = 5, NB220 = 2 }
+
+[[airline]]
+code = "PRQ"
+w = 3
+fleet = { NB180 = 7, NB220 = 2 }
+
+[[airline]]
+code = "VVQ"
+w = 4
+fleet = { NB180 = 6, NB220 = 3 }
+
+[[airline]]
+code = "NBZ"
+w = 2
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "LBZ"
+w = 2
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "CIQ"
+w = 2
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 2 }
+
+[[airline]]
+code = "AUQ"
+w = 4
+fleet = { WB350 = 3, VL500 = 1 }
+
+[[airline]]
+code = "FBQ"
+w = 5
+fleet = { WB250 = 2, WB300 = 2 }
+
+[[airline]]
+code = "SFQ"
+w = 5
+fleet = { WB300 = 3, WB250 = 1 }
+
+[[airline]]
+code = "IBQ"
+w = 6
+fleet = { NB180 = 4, WB250 = 1 }
+
+[[airline]]
+code = "GBQ"
+w = 2
+fleet = { NB180 = 4, NB220 = 3 }
+
+[[airline]]
+code = "BXQ"
+w = 3
+fleet = { FR747 = 2, WB300 = 1 }
+
+[[airline]]
+code = "LXQ"
+w = 1
+fleet = { NB150 = 2, NB180 = 3 }
+
+[[place]]
+id = "nice"
+w = 4
+
+[[place]]
+id = "marseille"
+w = 3
+
+[[place]]
+id = "toulouse"
+w = 3
+
+[[place]]
+id = "bordeaux"
+w = 2
+
+[[place]]
+id = "lyon"
+w = 1
+
+[[place]]
+id = "roma"
+w = 3
+
+[[place]]
+id = "milano"
+w = 3
+
+[[place]]
+id = "napoli"
+w = 1
+
+[[place]]
+id = "venezia"
+w = 1
+
+[[place]]
+id = "casablanca"
+w = 2
+
+[[place]]
+id = "marrakech"
+w = 2
+
+[[place]]
+id = "algiers"
+w = 3
+
+[[place]]
+id = "tunis"
+w = 2
+
+[[place]]
+id = "dakar"
+w = 2
+
+[[place]]
+id = "tel-aviv"
+w = 2
+
+[[place]]
+id = "cairo"
+w = 1
+
+[[place]]
+id = "geneva"
+w = 1
+
+[[place]]
+id = "berlin"
+w = 2
+
+[[place]]
+id = "hamburg"
+w = 1
+
+[[place]]
+id = "edinburgh"
+w = 1
+
+[[place]]
+id = "manchester"
+w = 1
+
+[[place]]
+id = "montreal"
+w = 1
+
+[[place]]
+id = "paris"
+w = 4
+
+[[place]]
+id = "frankfurt"
+w = 3
+
+[[place]]
+id = "munich"
+w = 3
+
+[[place]]
+id = "amsterdam"
+w = 3
+
+[[place]]
+id = "brussels"
+w = 2
+
+[[place]]
+id = "barcelona"
+w = 3
+
+[[place]]
+id = "madrid"
+w = 2
+
+[[place]]
+id = "london"
+w = 4
+
+[[place]]
+id = "dublin"
+w = 1
+
+[[place]]
+id = "vienna"
+w = 2
+
+[[place]]
+id = "zurich"
+w = 1
+
+[[place]]
+id = "prague"
+w = 2
+
+[[place]]
+id = "warsaw"
+w = 2
+
+[[place]]
+id = "bucharest"
+w = 2
+
+[[place]]
+id = "budapest"
+w = 1
+
+[[place]]
+id = "athens"
+w = 2
+
+[[place]]
+id = "lisbon"
+w = 1
+
+[[place]]
+id = "copenhagen"
+w = 1
+
+[[place]]
+id = "stockholm"
+w = 1
+
+[[place]]
+id = "istanbul"
+w = 2
+
+[[place]]
+id = "tirana"
+w = 2
+
+[[place]]
+id = "abu-dhabi"
+w = 1
+airlines = ["AUQ", "LLQ"]
+
+[[place]]
+id = "addis-ababa"
+w = 1
+airlines = ["IBQ", "LLQ"]
+
+[[place]]
+id = "atlanta"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[place]]
+id = "bangkok"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "beijing"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "boston"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[place]]
+id = "chicago"
+w = 1
+airlines = ["BXQ", "FBQ", "LLQ"]
+
+[[place]]
+id = "delhi"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "doha"
+w = 1
+airlines = ["AUQ", "LLQ"]
+
+[[place]]
+id = "dubai"
+w = 1
+airlines = ["AUQ", "BXQ", "LLQ"]
+
+[[place]]
+id = "hong-kong"
+w = 1
+airlines = ["BXQ", "SFQ", "LLQ"]
+
+[[place]]
+id = "johannesburg"
+w = 1
+airlines = ["BXQ", "LLQ"]
+
+[[place]]
+id = "lagos"
+w = 1
+airlines = ["IBQ", "LLQ"]
+
+[[place]]
+id = "los-angeles"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[place]]
+id = "miami"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[place]]
+id = "montreal"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[place]]
+id = "mumbai"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "nairobi"
+w = 1
+airlines = ["IBQ", "LLQ"]
+
+[[place]]
+id = "new-york"
+w = 1
+airlines = ["BXQ", "FBQ", "LLQ"]
+
+[[place]]
+id = "riyadh"
+w = 1
+airlines = ["IBQ", "LLQ"]
+
+[[place]]
+id = "sao-paulo"
+w = 1
+airlines = ["BXQ", "LLQ"]
+
+[[place]]
+id = "seoul"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "shanghai"
+w = 1
+airlines = ["BXQ", "SFQ", "LLQ"]
+
+[[place]]
+id = "singapore"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "tokyo"
+w = 1
+airlines = ["SFQ", "LLQ"]
+
+[[place]]
+id = "toronto"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[place]]
+id = "washington"
+w = 1
+airlines = ["FBQ", "LLQ"]
+
+[[wave]]
+at = "06:00"
+kind = "arr"
+n = 22
+spread = 20
+airline = "LLQ"
+
+[[wave]]
+at = "07:15"
+kind = "dep"
+n = 20
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "10:00"
+kind = "arr"
+n = 16
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "11:15"
+kind = "dep"
+n = 16
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "13:00"
+kind = "arr"
+n = 16
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "14:15"
+kind = "dep"
+n = 16
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "17:00"
+kind = "arr"
+n = 16
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "18:15"
+kind = "dep"
+n = 18
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "21:00"
+kind = "arr"
+n = 14
+spread = 25
+airline = "LLQ"
+
+[[wave]]
+at = "22:30"
+kind = "dep"
+n = 12
+spread = 25
+airline = "LLQ"

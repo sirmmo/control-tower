@@ -1,0 +1,319 @@
+# berlin: a busy day of traffic, generated (DATA.md). Berlin Brandenburg: about 23 million passengers and 180,000 movements a year (2023); two parallel runways, 06L/24R and 06R/24L; core night ban 00:00-05:00.
+# arr, dep: movements per hour (local time), the day's figures before a day's density.
+arr = [0, 0, 0, 0, 0, 1.44, 6.3, 12.6, 16.2, 16.2, 14.4, 14.4, 14.4, 14.4, 13.5, 14.4, 15.3, 15.3, 15.3, 16.2, 15.3, 13.5, 10.8, 5.4]
+dep = [0, 0, 0, 0, 0, 6.3, 18.0, 17.1, 15.3, 13.5, 13.5, 13.5, 14.4, 14.4, 13.5, 13.5, 14.4, 15.3, 14.4, 13.5, 11.7, 9.0, 5.4, 2.16]
+fill = 0.25
+rigs = 2
+curfew = ["00:00", "05:00"]
+
+[[airline]]
+code = "EFQ"
+w = 35
+fleet = { NB150 = 2, NB180 = 5, NB220 = 1 }
+
+[[airline]]
+code = "PRQ"
+w = 15
+fleet = { NB180 = 7, NB220 = 2 }
+
+[[airline]]
+code = "NBZ"
+w = 12
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "CIQ"
+w = 6
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 2 }
+
+[[airline]]
+code = "LBZ"
+w = 3
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "LLQ"
+w = 3
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "LXQ"
+w = 6
+fleet = { NB150 = 2, NB180 = 3 }
+
+[[airline]]
+code = "GBQ"
+w = 4
+fleet = { NB180 = 4, NB220 = 3 }
+
+[[airline]]
+code = "IBQ"
+w = 5
+fleet = { NB180 = 4 }
+
+[[airline]]
+code = "AUQ"
+w = 2
+fleet = { WB350 = 3, VL500 = 1 }
+
+[[airline]]
+code = "FBQ"
+w = 2
+fleet = { WB250 = 2, WB300 = 2 }
+
+[[airline]]
+code = "BXQ"
+w = 2
+fleet = { FR747 = 2, WB300 = 1 }
+
+[[place]]
+id = "munich"
+w = 3
+
+[[place]]
+id = "frankfurt"
+w = 3
+
+[[place]]
+id = "cologne"
+w = 1
+
+[[place]]
+id = "stuttgart"
+w = 1
+
+[[place]]
+id = "dusseldorf"
+w = 1
+
+[[place]]
+id = "roma"
+w = 3
+
+[[place]]
+id = "milano"
+w = 3
+
+[[place]]
+id = "napoli"
+w = 1
+
+[[place]]
+id = "palma"
+w = 3
+
+[[place]]
+id = "tenerife"
+w = 2
+
+[[place]]
+id = "antalya"
+w = 3
+
+[[place]]
+id = "heraklion"
+w = 1
+
+[[place]]
+id = "split"
+w = 1
+
+[[place]]
+id = "malaga"
+w = 2
+
+[[place]]
+id = "nice"
+w = 1
+
+[[place]]
+id = "tel-aviv"
+w = 1
+
+[[place]]
+id = "larnaca"
+w = 1
+
+[[place]]
+id = "belgrade"
+w = 1
+
+[[place]]
+id = "oslo"
+w = 2
+
+[[place]]
+id = "helsinki"
+w = 1
+
+[[place]]
+id = "edinburgh"
+w = 1
+
+[[place]]
+id = "manchester"
+w = 1
+
+[[place]]
+id = "paris"
+w = 4
+
+[[place]]
+id = "frankfurt"
+w = 3
+
+[[place]]
+id = "munich"
+w = 3
+
+[[place]]
+id = "amsterdam"
+w = 3
+
+[[place]]
+id = "brussels"
+w = 2
+
+[[place]]
+id = "barcelona"
+w = 3
+
+[[place]]
+id = "madrid"
+w = 2
+
+[[place]]
+id = "london"
+w = 4
+
+[[place]]
+id = "dublin"
+w = 1
+
+[[place]]
+id = "vienna"
+w = 2
+
+[[place]]
+id = "zurich"
+w = 1
+
+[[place]]
+id = "prague"
+w = 2
+
+[[place]]
+id = "warsaw"
+w = 2
+
+[[place]]
+id = "bucharest"
+w = 2
+
+[[place]]
+id = "budapest"
+w = 1
+
+[[place]]
+id = "athens"
+w = 2
+
+[[place]]
+id = "lisbon"
+w = 1
+
+[[place]]
+id = "copenhagen"
+w = 1
+
+[[place]]
+id = "stockholm"
+w = 1
+
+[[place]]
+id = "istanbul"
+w = 2
+
+[[place]]
+id = "tirana"
+w = 2
+
+[[place]]
+id = "abu-dhabi"
+w = 1
+airlines = ["AUQ"]
+
+[[place]]
+id = "atlanta"
+w = 1
+airlines = ["FBQ"]
+
+[[place]]
+id = "boston"
+w = 1
+airlines = ["FBQ"]
+
+[[place]]
+id = "chicago"
+w = 1
+airlines = ["BXQ", "FBQ"]
+
+[[place]]
+id = "doha"
+w = 1
+airlines = ["AUQ"]
+
+[[place]]
+id = "dubai"
+w = 1
+airlines = ["AUQ", "BXQ"]
+
+[[place]]
+id = "hong-kong"
+w = 1
+airlines = ["BXQ"]
+
+[[place]]
+id = "johannesburg"
+w = 1
+airlines = ["BXQ"]
+
+[[place]]
+id = "los-angeles"
+w = 1
+airlines = ["FBQ"]
+
+[[place]]
+id = "miami"
+w = 1
+airlines = ["FBQ"]
+
+[[place]]
+id = "montreal"
+w = 1
+airlines = ["FBQ"]
+
+[[place]]
+id = "new-york"
+w = 1
+airlines = ["BXQ", "FBQ"]
+
+[[place]]
+id = "sao-paulo"
+w = 1
+airlines = ["BXQ"]
+
+[[place]]
+id = "shanghai"
+w = 1
+airlines = ["BXQ"]
+
+[[place]]
+id = "toronto"
+w = 1
+airlines = ["FBQ"]
+
+[[place]]
+id = "washington"
+w = 1
+airlines = ["FBQ"]

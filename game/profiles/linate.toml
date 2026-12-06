@@ -1,0 +1,141 @@
+# linate: a busy day of traffic, generated (DATA.md). Milano Linate: about 10 million passengers a year (2023), at most 18 commercial movements an hour by decree, closed at night (23:00-06:00 here).
+# arr, dep: movements per hour (local time), the day's figures before a day's density.
+arr = [0, 0, 0, 0, 0, 0, 3.15, 6.3, 8.1, 8.1, 7.2, 7.2, 7.2, 7.2, 6.75, 7.2, 7.65, 7.65, 7.65, 8.1, 7.65, 6.75, 5.4, 0]
+dep = [0, 0, 0, 0, 0, 0, 9.0, 8.55, 7.65, 6.75, 6.75, 6.75, 7.2, 7.2, 6.75, 6.75, 7.2, 7.65, 7.2, 6.75, 5.85, 4.5, 2.7, 0]
+fill = 0.25
+rigs = 2
+curfew = ["23:00", "06:00"]
+
+[[airline]]
+code = "LBZ"
+w = 55
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "VVQ"
+w = 10
+fleet = { NB180 = 6, NB220 = 3 }
+
+[[airline]]
+code = "NBZ"
+w = 6
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "LLQ"
+w = 6
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 4, NB220 = 2 }
+
+[[airline]]
+code = "CIQ"
+w = 5
+fleet = { RJ100 = 2, NB150 = 3, NB180 = 2 }
+
+[[airline]]
+code = "CQX"
+w = 3
+fleet = { NB150 = 4, NB180 = 2, RJ100 = 1 }
+
+[[airline]]
+code = "LXQ"
+w = 3
+fleet = { NB150 = 2, NB180 = 3 }
+
+[[airline]]
+code = "PRQ"
+w = 2
+fleet = { NB180 = 7, NB220 = 2 }
+
+[[airline]]
+code = "TQJ"
+w = 6
+fleet = { BJ = 3, TP9 = 1 }
+
+[[airline]]
+code = "ZFQ"
+w = 4
+fleet = { BJ = 1 }
+
+[[place]]
+id = "roma"
+w = 15
+
+[[place]]
+id = "napoli"
+w = 6
+
+[[place]]
+id = "catania"
+w = 5
+
+[[place]]
+id = "palermo"
+w = 4
+
+[[place]]
+id = "bari"
+w = 4
+
+[[place]]
+id = "brindisi"
+w = 2
+
+[[place]]
+id = "cagliari"
+w = 3
+
+[[place]]
+id = "lamezia"
+w = 2
+
+[[place]]
+id = "olbia"
+w = 2
+
+[[place]]
+id = "reggio"
+w = 1
+
+[[place]]
+id = "paris"
+w = 5
+
+[[place]]
+id = "frankfurt"
+w = 4
+
+[[place]]
+id = "munich"
+w = 3
+
+[[place]]
+id = "amsterdam"
+w = 4
+
+[[place]]
+id = "brussels"
+w = 3
+
+[[place]]
+id = "london"
+w = 5
+
+[[place]]
+id = "madrid"
+w = 2
+
+[[place]]
+id = "barcelona"
+w = 2
+
+[[place]]
+id = "dublin"
+w = 1
+
+[[place]]
+id = "luxembourg"
+w = 1
+
+[[place]]
+id = "copenhagen"
+w = 1

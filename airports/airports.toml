@@ -1,0 +1,145 @@
+# The airports Control Tower ships, built by tools/build-airports.mjs from one Overpass query each
+# (OpenTower's airportQuery: the aerodrome by its ICAO code and everything aeroway inside it), cached
+# in data/osm/<ICAO>.json. © OpenStreetMap contributors, ODbL 1.0 (DATA.md).
+#
+#   id, icao, iata, name, city, country (ISO), lat, lon   the airport, its reference point
+#   areas = [{ match, area, contact? }]    the Schengen split: the first rule whose `match` (a
+#       regular expression) finds "<pier>|<gate>|<stand>|<terminal>" gives the stand's area, S
+#       (Schengen) or N (not); remote stands are reachable by bus from either side and stay "any".
+#       The splits below are approximate, from the airports' public maps and descriptions of their
+#       piers (DATA.md lists them); where a contact stand serves both sides (a swing gate on two
+#       levels) it is "any".
+#   hold = { "12/30" = 75 }               holding points' distance from a runway's centreline, if not the default
+#   sizes = [{ match, code }]             stand sizes, where the spacing misleads
+#   light = true                          ask only for the airport's own buildings (a field with a town on it)
+
+[[airport]]
+id = "bologna"
+icao = "LIPE"
+iata = "BLQ"
+name = "Bologna"
+city = "Bologna"
+country = "IT"
+lat = 44.5354
+lon = 11.2887
+areas = [
+  { match = "Schengen", area = "S" },
+  { match = "^\\|(2\\d|1[3-9])\\|", area = "N", contact = true },
+  { match = ".", area = "S", contact = true },
+]
+
+[[airport]]
+id = "bari"
+icao = "LIBD"
+iata = "BRI"
+name = "Bari"
+city = "Bari"
+country = "IT"
+lat = 41.1389
+lon = 16.7606
+areas = [
+  { match = "^A\\|", area = "S" },
+  { match = "^B\\|", area = "N" },
+]
+
+[[airport]]
+id = "linate"
+icao = "LIML"
+iata = "LIN"
+name = "Milano Linate"
+city = "Milano"
+country = "IT"
+lat = 45.4451
+lon = 9.2767
+areas = [
+  { match = "^A\\|", area = "S" },
+  { match = "^B\\|", area = "N" },
+]
+
+[[airport]]
+id = "brussels"
+icao = "EBBR"
+iata = "BRU"
+name = "Brussels"
+city = "Bruxelles / Brussel"
+country = "BE"
+lat = 50.9010
+lon = 4.4844
+areas = [
+  { match = "^A\\||Pier A", area = "S" },
+  { match = "^B\\||Pier B", area = "N" },
+]
+
+[[airport]]
+id = "berlin"
+icao = "EDDB"
+iata = "BER"
+name = "Berlin Brandenburg"
+city = "Berlin"
+country = "DE"
+lat = 52.3667
+lon = 13.5033
+areas = [
+  { match = "\\/[CD]\\d", area = "any" },
+  { match = "^[AB]\\|", area = "S" },
+]
+
+[[airport]]
+id = "malpensa"
+icao = "LIMC"
+iata = "MXP"
+name = "Milano Malpensa"
+city = "Milano"
+country = "IT"
+lat = 45.6301
+lon = 8.7231
+areas = [
+  { match = "A\\d+-B\\d+", area = "any" },
+  { match = "^A\\||^D\\||Terminal 2", area = "S" },
+  { match = "^[BC]\\|", area = "N" },
+]
+
+[[airport]]
+id = "fiumicino"
+icao = "LIRF"
+iata = "FCO"
+name = "Roma Fiumicino"
+city = "Roma"
+country = "IT"
+lat = 41.8003
+lon = 12.2389
+areas = [
+  { match = "^E\\||Boarding Area E", area = "N" },
+  { match = "^[ABC]\\||Boarding Area [ABC]", area = "S" },
+  { match = "^[DG]\\|", area = "N" },
+]
+
+[[airport]]
+id = "frankfurt"
+icao = "EDDF"
+iata = "FRA"
+name = "Frankfurt"
+city = "Frankfurt am Main"
+country = "DE"
+lat = 50.0333
+lon = 8.5706
+areas = [
+  { match = "^Z\\||\\|Z\\d", area = "N" },
+  { match = "^[ADGH]\\||Flugsteig [AGH]\\b", area = "S" },
+  { match = "^[BCEJ]\\||Flugsteig [BCJ]\\b", area = "N" },
+]
+
+[[airport]]
+id = "paris-cdg"
+icao = "LFPG"
+iata = "CDG"
+name = "Paris Charles de Gaulle"
+city = "Paris"
+country = "FR"
+lat = 49.0097
+lon = 2.5479
+light = true
+areas = [
+  { match = "^[BDFG]\\||Terminal 2[BDFG]|2[BDFG]", area = "S" },
+  { match = "^[ACEKLM]\\||Terminal 1|Terminal 2[ACE]|2[ACE]", area = "N" },
+]

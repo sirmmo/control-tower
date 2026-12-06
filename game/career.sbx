@@ -1,0 +1,23 @@
+# Bonuses and words the career gives.
+
+# A shift without a single infringement: a clean shift.
+event clean-shift
+    on end
+    if stats.infringements is 0
+    do score add 15 clean
+end
+
+# In the first shift, a word when the first aircraft lands.
+event first-landing
+    on land
+    once
+    if day.tutorial is 1
+    do message first-landing
+end
+
+event first-takeoff
+    on takeoff
+    once
+    if day.tutorial is 1
+    do message first-takeoff
+end

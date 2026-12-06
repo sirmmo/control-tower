@@ -1,0 +1,8 @@
+# Control Tower: die Durchsagen im Terminal auf Deutsch (Berlin, Frankfurt).
+
+[announce]
+boarding = "{airline} Flug {number} nach {place}, planmäßiger Abflug {time} Uhr, ist jetzt zum Einsteigen bereit, Ausgang {gate}."
+boarding_bus = "{airline} Flug {number} nach {place}, planmäßiger Abflug {time} Uhr, ist jetzt zum Einsteigen bereit. Bitte begeben Sie sich zum angezeigten Ausgang."
+final_call = "Letzter Aufruf für {airline} Flug {number} nach {place}. Die Passagiere werden gebeten, sich umgehend zum Ausgang zu begeben."
+delay = "Information zu {airline} Flug {number} nach {place}: Der Abflug verzögert sich um etwa {minutes} Minuten. Wir bitten um Ihr Verständnis."
+landed = "{airline} Flug {number} aus {place} ist soeben gelandet."

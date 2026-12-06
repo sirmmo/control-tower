@@ -1,0 +1,8 @@
+# Control Tower: de omroepberichten in de terminal in het Nederlands (Brussel).
+
+[announce]
+boarding = "Vlucht {airline} {number} naar {place}, vertrek om {time}, is nu aan boord aan gate {gate}."
+boarding_bus = "Vlucht {airline} {number} naar {place}, vertrek om {time}, is nu aan boord. Passagiers worden verzocht zich naar de aangegeven gate te begeven."
+final_call = "Laatste oproep voor vlucht {airline} {number} naar {place}. Passagiers worden verzocht zich onmiddellijk naar de gate te begeven."
+delay = "Vlucht {airline} {number} naar {place} vertrekt met een vertraging van ongeveer {minutes} minuten. Onze excuses voor het ongemak."
+landed = "Vlucht {airline} {number} uit {place} is geland."

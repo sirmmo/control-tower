@@ -1,0 +1,230 @@
+# Control Tower: you are the airport's controller, delivery and ground, tower and a simplified
+# approach in one. A game on OpenTower (vendor/opentower). The airports are real, from
+# OpenStreetMap (airports/, (c) OpenStreetMap contributors, ODbL); the days of flights are generated
+# from public descriptions of each airport (profiles/, DATA.md); the airlines are fictional.
+#
+#   game.toml      this: the simulation's numbers, scoring, the airlines, the airports
+#   places.toml    where the flights go: areas (Schengen or not), names in each language
+#   career.toml    the career: levels and their days (shifts)
+#   params.toml    the numbers, as $name
+#   profiles/*.toml  each airport's traffic: hourly movements, airlines and fleets, places, waves
+#   disturbances.sbx, career.sbx   events: wind shifts, fog, snow, closures, emergencies, slots
+#   i18n/*.toml    the texts (it, en) and the announcements (it, en, fr, de, nl)
+id = "control-tower"
+name = "Control Tower"
+version = "0.1.0"
+languages = ["it", "en"]
+default_language = "it"
+announce_languages = ["it", "en", "fr", "de", "nl"]
+scripts = ["disturbances.sbx", "career.sbx"]
+include = ["places.toml", "career.toml"]
+
+[sim]
+final = $final
+protect = $protect
+decision = 10
+go_around = $go_around
+dep_base = $dep_base
+arr_base = $arr_base
+tailwind = $tailwind
+push_delay = 45
+ready = 180
+hot = $hot
+deice_min = $deice_min
+emergency_stop = 420
+grace_wait = 60
+lvp_gap = $lvp_gap
+lvp_speed = $lvp_speed
+bot_every = 4
+go_around_chance = $go_around_chance
+mixed_gap = $mixed_gap
+
+[score]
+per_minute = $per_minute
+stack = $stack
+gate = $gate
+emissions = $emissions
+punctual = $punctual
+conn_kept = $conn_kept
+conn_missed = $conn_missed
+contact = $contact
+go_around = $go_around_pts
+infringe = $infringe
+serious = $serious
+slot = $slot
+deice = $deice
+emergency = $emergency
+
+# The airlines: fictional brands, original colours (no real airline's name, logo or livery).
+# ICAO-style codes and telephony checked against published lists of real ones (DATA.md).
+# livery: body, tail (the fin and the rear fuselage from above), stripe (cheatlines), accent (a
+# mark on the fin), engine, wing, crown (the top of the fuselage), nose.
+[[airline]]
+code = "LBZ"
+name = "Libeccio Airways"
+telephony = "LIBECCIO"
+livery = { body = "#f7f7f4", tail = "#0f6f6a", stripe = "#0f6f6a", accent = "#f3c23c", engine = "#0f6f6a", wing = "#d5dade" }
+
+[[airline]]
+code = "VVQ"
+name = "Volpe Volante"
+telephony = "VOLPE"
+livery = { body = "#f2ede4", tail = "#a8432a", stripe = "#a8432a", accent = "#f2ede4", engine = "#a8432a", wing = "#d6d1c7", nose = "#a8432a" }
+
+[[airline]]
+code = "RDQ"
+name = "Rondine Regionale"
+telephony = "RONDINE"
+livery = { body = "#ffffff", tail = "#2f6b3a", stripe = "#2f6b3a", accent = "#e9f1e4", engine = "#e8ece6", wing = "#d6dbd5" }
+
+[[airline]]
+code = "GBQ"
+name = "Gabbiano Air"
+telephony = "GABBIANO"
+livery = { body = "#ffffff", tail = "#8a6fb3", stripe = "#8a6fb3", accent = "#ffffff", engine = "#8a6fb3", wing = "#d8d6de" }
+
+[[airline]]
+code = "TQJ"
+name = "Tramontana Jet"
+telephony = "TRAMONTANA"
+livery = { body = "#e6e6e8", tail = "#3b3f45", stripe = "#9aa1a8", accent = "#c9ccd0", engine = "#3b3f45", wing = "#cfd2d6" }
+
+[[airline]]
+code = "ZFQ"
+name = "Zefiro Business"
+telephony = "ZEFIRO"
+livery = { body = "#fbfaf6", tail = "#b8963e", stripe = "#b8963e", accent = "#fbfaf6", engine = "#e8e4d8", wing = "#d9d6cd" }
+
+[[airline]]
+code = "NBZ"
+name = "Nordbrise"
+telephony = "NORDBRISE"
+livery = { body = "#ffffff", tail = "#4b5563", stripe = "#7fd1b9", accent = "#7fd1b9", engine = "#7fd1b9", wing = "#d4d8dc", crown = "#ffffff" }
+
+[[airline]]
+code = "EFQ"
+name = "Elbflug"
+telephony = "ELBFLUG"
+livery = { body = "#ffffff", tail = "#6b2c5e", stripe = "#6b2c5e", accent = "#b6d334", engine = "#6b2c5e", wing = "#d6d3d8" }
+
+[[airline]]
+code = "LLQ"
+name = "Air Libellule"
+telephony = "LIBELLULE"
+livery = { body = "#ffffff", tail = "#138a6b", stripe = "#5fd3d0", accent = "#5fd3d0", engine = "#e9ecec", wing = "#d3d9d9" }
+
+[[airline]]
+code = "FNQ"
+name = "Fennec Airlines"
+telephony = "FENNEC"
+livery = { body = "#efe3c6", tail = "#8b5a2b", stripe = "#e08a2c", accent = "#e08a2c", engine = "#8b5a2b", wing = "#d9d2c0" }
+
+[[airline]]
+code = "CQX"
+name = "Carillon Air"
+telephony = "CARILLON"
+livery = { body = "#ffffff", tail = "#7a1f35", stripe = "#7a1f35", accent = "#d4a73c", engine = "#7a1f35", wing = "#d7d4d6" }
+
+[[airline]]
+code = "PRQ"
+name = "Pennarossa"
+telephony = "PENNAROSSA"
+livery = { body = "#ffffff", tail = "#c4282c", stripe = "#2b2b2b", accent = "#ffffff", engine = "#2b2b2b", wing = "#d6d6d6", nose = "#c4282c" }
+
+[[airline]]
+code = "CIQ"
+name = "Cicogna Air"
+telephony = "CICOGNA"
+livery = { body = "#ffffff", tail = "#1c1c1c", stripe = "#d23a2a", accent = "#d23a2a", engine = "#e6e6e6", wing = "#d3d3d3" }
+
+[[airline]]
+code = "LXQ"
+name = "Lynx Polar"
+telephony = "POLAR LYNX"
+livery = { body = "#ffffff", tail = "#7fb6d9", stripe = "#23415a", accent = "#23415a", engine = "#7fb6d9", wing = "#d3dadf" }
+
+[[airline]]
+code = "AUQ"
+name = "Aurelian Airways"
+telephony = "AURELIAN"
+livery = { body = "#f4efe2", tail = "#6e1f2b", stripe = "#c9a24a", accent = "#c9a24a", engine = "#c9a24a", wing = "#d8d2c4" }
+
+[[airline]]
+code = "SFQ"
+name = "Saffron Air"
+telephony = "SAFFRON"
+livery = { body = "#ffffff", tail = "#f2a33a", stripe = "#9e2a2b", accent = "#9e2a2b", engine = "#f2a33a", wing = "#d8d6d0" }
+
+[[airline]]
+code = "FBQ"
+name = "Finback Atlantic"
+telephony = "FINBACK"
+livery = { body = "#dde3ea", tail = "#1f3557", stripe = "#1f3557", accent = "#a9b3bd", engine = "#1f3557", wing = "#cbd1d8" }
+
+[[airline]]
+code = "IBQ"
+name = "Ibis Lines"
+telephony = "IBISLINE"
+livery = { body = "#ffffff", tail = "#2a7ab0", stripe = "#2a7ab0", accent = "#d8452c", engine = "#d8452c", wing = "#d4d9dd" }
+
+[[airline]]
+code = "BXQ"
+name = "Boxkite Cargo"
+telephony = "BOXKITE"
+livery = { body = "#f4f4f4", tail = "#e66a1f", stripe = "#e66a1f", accent = "#3a3a3a", engine = "#e66a1f", wing = "#cfcfcf", crown = "#e9e9e9" }
+
+# The airports: their bundles (built by tools/build-airports.mjs) and their days' traffic.
+# languages: those the terminal's announcements are made in, the first the airport's own.
+[[airport]]
+id = "bari"
+bundle = "../airports/bari.json"
+profile = "profiles/bari.toml"
+languages = ["it", "en"]
+
+[[airport]]
+id = "bologna"
+bundle = "../airports/bologna.json"
+profile = "profiles/bologna.toml"
+languages = ["it", "en"]
+
+[[airport]]
+id = "linate"
+bundle = "../airports/linate.json"
+profile = "profiles/linate.toml"
+languages = ["it", "en"]
+
+[[airport]]
+id = "brussels"
+bundle = "../airports/brussels.json"
+profile = "profiles/brussels.toml"
+languages = ["fr", "nl", "en"]
+
+[[airport]]
+id = "berlin"
+bundle = "../airports/berlin.json"
+profile = "profiles/berlin.toml"
+languages = ["de", "en"]
+
+[[airport]]
+id = "malpensa"
+bundle = "../airports/malpensa.json"
+profile = "profiles/malpensa.toml"
+languages = ["it", "en"]
+
+[[airport]]
+id = "fiumicino"
+bundle = "../airports/fiumicino.json"
+profile = "profiles/fiumicino.toml"
+languages = ["it", "en"]
+
+[[airport]]
+id = "frankfurt"
+bundle = "../airports/frankfurt.json"
+profile = "profiles/frankfurt.toml"
+languages = ["de", "en"]
+
+[[airport]]
+id = "paris-cdg"
+bundle = "../airports/paris-cdg.json"
+profile = "profiles/paris-cdg.toml"
+languages = ["fr", "en"]

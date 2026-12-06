@@ -1,0 +1,13 @@
+{
+  "name": "control-tower",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "simulate": "node vendor/opentower/tools/simulate.mjs game",
+    "airports": "node tools/build-airports.mjs",
+    "icons": "node tools/build-icons.mjs"
+  }
+}

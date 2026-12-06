@@ -1,0 +1,295 @@
+[
+ {
+  "id": "bologna",
+  "icao": "LIPE",
+  "iata": "BLQ",
+  "name": "Bologna",
+  "city": "Bologna",
+  "country": "IT",
+  "lat": 44.5354,
+  "lon": 11.2887,
+  "runways": [
+   "12/30"
+  ],
+  "stands": 52,
+  "quality": {
+   "runways": 1,
+   "stands": 52,
+   "contact": 9,
+   "gates": 24,
+   "holds": 10,
+   "holdsOsm": 4,
+   "taxiKm": 15.7,
+   "snapped": 3,
+   "crossings": 2,
+   "connected": 100,
+   "standsRef": 47,
+   "notes": [],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T12:10:19Z"
+ },
+ {
+  "id": "bari",
+  "icao": "LIBD",
+  "iata": "BRI",
+  "name": "Bari",
+  "city": "Bari",
+  "country": "IT",
+  "lat": 41.1389,
+  "lon": 16.7606,
+  "runways": [
+   "07/25"
+  ],
+  "stands": 39,
+  "quality": {
+   "runways": 1,
+   "stands": 39,
+   "contact": 8,
+   "gates": 14,
+   "holds": 7,
+   "holdsOsm": 7,
+   "taxiKm": 11.7,
+   "snapped": 1,
+   "crossings": 4,
+   "connected": 100,
+   "standsRef": 39,
+   "notes": [],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T12:13:19Z"
+ },
+ {
+  "id": "linate",
+  "icao": "LIML",
+  "iata": "LIN",
+  "name": "Milano Linate",
+  "city": "Milano",
+  "country": "IT",
+  "lat": 45.4451,
+  "lon": 9.2767,
+  "runways": [
+   "17/35"
+  ],
+  "stands": 50,
+  "quality": {
+   "runways": 1,
+   "stands": 50,
+   "contact": 4,
+   "gates": 18,
+   "holds": 4,
+   "holdsOsm": 2,
+   "taxiKm": 16.6,
+   "snapped": 0,
+   "crossings": 3,
+   "connected": 100,
+   "standsRef": 49,
+   "notes": [],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T12:14:17Z"
+ },
+ {
+  "id": "brussels",
+  "icao": "EBBR",
+  "iata": "BRU",
+  "name": "Brussels",
+  "city": "Bruxelles / Brussel",
+  "country": "BE",
+  "lat": 50.901,
+  "lon": 4.4844,
+  "runways": [
+   "07L/25R",
+   "07R/25L",
+   "01/19"
+  ],
+  "stands": 185,
+  "quality": {
+   "runways": 3,
+   "stands": 185,
+   "contact": 73,
+   "gates": 70,
+   "holds": 34,
+   "holdsOsm": 17,
+   "taxiKm": 66,
+   "snapped": 1,
+   "crossings": 10,
+   "connected": 100,
+   "standsRef": 185,
+   "notes": [
+    "2 contact stands inferred from gates OSM maps without stands"
+   ],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T12:15:18Z"
+ },
+ {
+  "id": "berlin",
+  "icao": "EDDB",
+  "iata": "BER",
+  "name": "Berlin Brandenburg",
+  "city": "Berlin",
+  "country": "DE",
+  "lat": 52.3667,
+  "lon": 13.5033,
+  "runways": [
+   "06R/24L",
+   "06L/24R"
+  ],
+  "stands": 96,
+  "quality": {
+   "runways": 2,
+   "stands": 96,
+   "contact": 19,
+   "gates": 44,
+   "holds": 23,
+   "holdsOsm": 4,
+   "taxiKm": 83.6,
+   "snapped": 27,
+   "crossings": 32,
+   "connected": 99.1,
+   "standsRef": 92,
+   "notes": [
+    "stand PAD2: its lead-in does not reach a taxilane, left out",
+    "stand PAD1: its lead-in is not a dead end, left out",
+    "19 contact stands inferred from gates OSM maps without stands"
+   ],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T12:18:26Z"
+ },
+ {
+  "id": "malpensa",
+  "icao": "LIMC",
+  "iata": "MXP",
+  "name": "Milano Malpensa",
+  "city": "Milano",
+  "country": "IT",
+  "lat": 45.6301,
+  "lon": 8.7231,
+  "runways": [
+   "17L/35R",
+   "17R/35L"
+  ],
+  "stands": 107,
+  "quality": {
+   "runways": 2,
+   "stands": 107,
+   "contact": 38,
+   "gates": 69,
+   "holds": 22,
+   "holdsOsm": 9,
+   "taxiKm": 51.6,
+   "snapped": 10,
+   "crossings": 1,
+   "connected": 100,
+   "standsRef": 64,
+   "notes": [
+    "stand 509: its lead-in does not reach a taxilane, left out",
+    "stand 1382583698: its lead-in does not reach a taxilane, left out",
+    "12 contact stands inferred from gates OSM maps without stands"
+   ],
+   "grade": "B"
+  },
+  "timestamp": "2026-12-06T12:20:33Z"
+ },
+ {
+  "id": "fiumicino",
+  "icao": "LIRF",
+  "iata": "FCO",
+  "name": "Roma Fiumicino",
+  "city": "Roma",
+  "country": "IT",
+  "lat": 41.8003,
+  "lon": 12.2389,
+  "runways": [
+   "16R/34L",
+   "16L/34R",
+   "07/25"
+  ],
+  "stands": 116,
+  "quality": {
+   "runways": 3,
+   "stands": 116,
+   "contact": 26,
+   "gates": 65,
+   "holds": 28,
+   "holdsOsm": 14,
+   "taxiKm": 72.7,
+   "snapped": 4,
+   "crossings": 17,
+   "connected": 100,
+   "standsRef": 116,
+   "notes": [],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-06T12:21:36Z"
+ },
+ {
+  "id": "frankfurt",
+  "icao": "EDDF",
+  "iata": "FRA",
+  "name": "Frankfurt",
+  "city": "Frankfurt am Main",
+  "country": "DE",
+  "lat": 50.0333,
+  "lon": 8.5706,
+  "runways": [
+   "07C/25C",
+   "07R/25L",
+   "18/36",
+   "07L/25R"
+  ],
+  "stands": 360,
+  "quality": {
+   "runways": 4,
+   "stands": 360,
+   "contact": 93,
+   "gates": 123,
+   "holds": 60,
+   "holdsOsm": 60,
+   "taxiKm": 151.7,
+   "snapped": 208,
+   "crossings": 54,
+   "connected": 98.1,
+   "standsRef": 268,
+   "notes": [
+    "stand V 97: its lead-in does not reach a taxilane, left out",
+    "stand V 96: its lead-in does not reach a taxilane, left out",
+    "stand B46: its lead-in does not reach a taxilane, left out",
+    "stand B 47: its lead-in does not reach a taxilane, left out",
+    "stand B28: its lead-in does not reach a taxilane, left out",
+    "stand B 42: its lead-in does not reach a taxilane, left out",
+    "stand B23: its lead-in does not reach a taxilane, left out",
+    "stand B22: its lead-in does not reach a taxilane, left out",
+    "stand B24: its lead-in does not reach a taxilane, left out",
+    "stand B25: its lead-in does not reach a taxilane, left out",
+    "stand B26: its lead-in does not reach a taxilane, left out",
+    "stand B20: its lead-in does not reach a taxilane, left out",
+    "stand A50: its lead-in does not reach a taxilane, left out",
+    "stand B48: its lead-in does not reach a taxilane, left out",
+    "stand A30: its lead-in does not reach a taxilane, left out",
+    "stand V144: its lead-in does not reach a taxilane, left out",
+    "stand V143: its lead-in does not reach a taxilane, left out",
+    "stand A16: its lead-in does not reach a taxilane, left out",
+    "stand A14: its lead-in does not reach a taxilane, left out",
+    "stand NV7: its lead-in does not reach a taxilane, left out",
+    "stand 968743709: its lead-in does not reach a taxilane, left out",
+    "stand SV4: its lead-in does not reach a taxilane, left out",
+    "stand 968743722: its lead-in does not reach a taxilane, left out",
+    "stand A25: its lead-in does not reach a taxilane, left out",
+    "stand A23: its lead-in does not reach a taxilane, left out",
+    "stand W6: its lead-in does not reach a taxilane, left out",
+    "stand F231: its lead-in does not reach a taxilane, left out",
+    "stand 968887749: its lead-in does not reach a taxilane, left out",
+    "stand 968887750: its lead-in does not reach a taxilane, left out",
+    "stand 968888443: its lead-in does not reach a taxilane, left out",
+    "stand A26: its lead-in does not reach a taxilane, left out",
+    "stand 497996291: its lead-in does not reach a taxilane, left out",
+    "11 contact stands inferred from gates OSM maps without stands"
+   ],
+   "grade": "B"
+  },
+  "timestamp": "2026-12-06T12:22:35Z"
+ }
+]
