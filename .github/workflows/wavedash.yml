@@ -1,11 +1,15 @@
-# Uploads Control Tower to Wavedash (https://wavedash.com) as a new build, by hand only
-# (Actions > Wavedash > Run workflow). Publishing a build stays a separate step:
-# `wavedash publish <BUILD_ID>`, or the Developer Portal.
+# Uploads Control Tower to Wavedash (https://wavedash.com) as a new build and publishes it: on
+# every push to main (after the tests the workflow runs), or by hand (Actions > Wavedash > Run
+# workflow, where `publish` can be turned off to upload a build without publishing it).
+# tools/wavedash.sh builds, runs `wavedash build push`, reads the "Build ID:" line the CLI prints
+# and, with WAVEDASH_PUBLISH=1, runs `wavedash publish <BUILD_ID> --yes`.
 # Needs the repository secret WAVEDASH_TOKEN and the repository variable WAVEDASH_GAME_ID_CONTROL_TOWER
 # with the game's Wavedash project id.
 name: Wavedash
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       game:
@@ -13,10 +17,15 @@ on:
         type: choice
         options: [all, control-tower]
         default: all
+      publish:
+        description: Publish the uploaded build
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
+# One upload at a time: a second push waits for the first to finish (never cancelled half-way).
 concurrency:
   group: wavedash
   cancel-in-progress: false
@@ -34,14 +43,21 @@ jobs:
       # The game is plain files: nothing to build.
       - name: Install the Wavedash CLI
         run: |
-          curl -fsSL https://wavedash.com/cli/install.sh | sh
-          echo "${CARGO_HOME:-$HOME/.cargo}/bin" >> "$GITHUB_PATH"
-      - name: Build and upload
+          # a failed download must stop here, not hide in a pipe
+          if ! command -v curl >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq curl ca-certificates >/dev/null; fi
+          curl -fsSL https://wavedash.com/cli/install.sh -o "$RUNNER_TEMP/wavedash-install.sh"
+          sh "$RUNNER_TEMP/wavedash-install.sh"
+          for d in "${CARGO_HOME:-$HOME/.cargo}/bin" "$HOME/.wavedash/bin" "$HOME/.local/bin"; do echo "$d" >> "$GITHUB_PATH"; done
+      - name: Build, upload and publish
+        id: wavedash
         run: |
+          if [ -z "$WAVEDASH_TOKEN" ]; then echo "::error::The repository secret WAVEDASH_TOKEN is not set (Settings > Secrets and variables > Actions)"; exit 1; fi
           wavedash --version
           sh tools/wavedash.sh "$GAME"
         env:
-          GAME: ${{ inputs.game }}
+          # A push uploads everything and publishes it; a manual run follows its inputs.
+          GAME: ${{ github.event_name == 'workflow_dispatch' && inputs.game || 'all' }}
+          WAVEDASH_PUBLISH: ${{ (github.event_name != 'workflow_dispatch' || inputs.publish) && '1' || '0' }}
           WAVEDASH_TOKEN: ${{ secrets.WAVEDASH_TOKEN }}
           WAVEDASH_MESSAGE: Build ${{ github.sha }}
           WAVEDASH_GAME_ID_CONTROL_TOWER: ${{ vars.WAVEDASH_GAME_ID_CONTROL_TOWER }}
